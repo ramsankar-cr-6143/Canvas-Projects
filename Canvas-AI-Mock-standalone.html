@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kris Marrier (Sample) (Contact) - Zoho CRM · Canvas AI mock</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* ===== Zoho Puvi (same files CRM loads; public CDN fallback) ===== */
+@font-face{font-family:Zoho_Puvi_Regular;font-display:swap;src:url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Regular.woff2") format("woff2"),url("//static.localzohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Regular.woff2") format("woff2")}
+@font-face{font-family:Zoho_Puvi_Medium;font-display:swap;src:url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Medium.woff2") format("woff2"),url("//static.localzohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Medium.woff2") format("woff2")}
+@font-face{font-family:Zoho_Puvi_SemiBold;font-display:swap;src:url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Semibold.woff2") format("woff2"),url("//static.localzohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Semibold.woff2") format("woff2")}
+@font-face{font-family:Zoho_Puvi_Bold;font-display:swap;src:url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Bold.woff2") format("woff2"),url("//static.localzohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Bold.woff2") format("woff2")}
+
+/* ===== CRM tokens (computed from the live page) ===== */
+:root{
+ --fr:Zoho_Puvi_Regular,sans-serif;--fm:Zoho_Puvi_Medium,sans-serif;--fs:Zoho_Puvi_SemiBold,sans-serif;--fb:Zoho_Puvi_Bold,sans-serif;
+ --txt:rgb(49,57,73);--mut:rgb(97,110,136);--lite:rgb(140,145,171);--pri:rgb(84,100,242);
+ --side:rgb(34,52,88);--sideLine:rgb(80,93,129);--sideTxt:rgb(194,203,222);--sideAct:rgb(49,68,111);
+ --line:rgb(220,219,238);--line2:rgb(237,240,244);--work:rgb(238,241,249);--btnBd:rgb(213,216,233);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--fr);font-size:14px;color:var(--txt);background:#fff;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{flex-shrink:0}
+
+/* ---------- buttons (exact CRM) ---------- */
+.bP{height:32px;padding:0 14px;font-family:var(--fm);font-size:14px;color:#fff;border-radius:6px;background:linear-gradient(rgb(87,103,246) 4.69%,rgb(18,77,195) 100%);white-space:nowrap}
+.bP:hover{filter:brightness(1.06)}
+.bS{height:32px;padding:0 13px;font-family:var(--fm);font-size:14px;color:var(--txt);border:1px solid var(--btnBd);border-radius:6px;background:linear-gradient(rgb(255,255,255) 0%,rgb(241,240,247) 100%);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.bS:hover{border-color:rgb(180,186,214)}
+.bO{height:26px;padding:0 10px;font-family:var(--fm);font-size:13px;color:var(--pri);border:1px solid var(--pri);border-radius:4px;background:#fff}
+
+/* ---------- layout ---------- */
+.app{display:flex;height:calc(100vh - 28px)}
+.side{width:320px;flex-shrink:0;background:var(--side);color:var(--sideTxt);display:flex;flex-direction:column;overflow:hidden}
+.sTop{display:flex;align-items:center;height:52px;padding:0 10px}
+.logo{width:30px;height:30px;border-radius:6px;background:var(--pri);display:grid;place-items:center;margin:0 8px 0 5px}
+.appName{flex:1;font-family:var(--fm);font-size:15px}
+.sIco{width:30px;height:30px;border-radius:6px;display:grid;place-items:center}
+.sIco:hover{background:var(--sideAct)}
+.nav{padding:0 10px}
+.nI{display:flex;align-items:center;gap:12px;height:30px;padding:0 10px;margin-bottom:6px;border-radius:6px;cursor:pointer}
+.nI:hover{background:var(--sideAct)}
+.nI .chev{margin-left:auto}
+.sSec{border-top:1px solid var(--sideLine);margin-top:6px;padding:8px 10px 0;flex:1;overflow:auto}
+.ts{display:flex;align-items:center;gap:6px;height:36px;padding:0 3px}
+.ts b{width:24px;height:24px;border-radius:4px;background:rgb(182,22,35);color:#fff;font-family:var(--fs);font-size:11px;display:grid;place-items:center;font-weight:400}
+.ts span{font-family:var(--fm);font-size:15px}
+.ts .dots{margin-left:auto}
+.sSearch{display:flex;align-items:center;gap:8px;height:30px;margin:8px 0;padding:0 10px;border:1px solid var(--sideLine);border-radius:6px;color:rgba(255,255,255,.4)}
+.grp{display:flex;align-items:center;gap:12px;height:30px;padding:0 11px;cursor:pointer;font-family:var(--fm)}
+.grp .chev{margin-left:auto}
+.sub{display:flex;align-items:center;gap:14px;height:30px;padding:0 6px 0 38px;margin-bottom:2px;border-radius:6px;cursor:pointer;line-height:24px}
+.sub:hover{background:var(--sideAct)}
+.sub.on{background:var(--sideAct);color:#fff;font-family:var(--fm)}
+.lone{display:flex;align-items:center;gap:12px;height:32px;padding:0 11px 0 38px;cursor:pointer}
+
+.main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.top{height:50px;flex-shrink:0;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);background:#fff}
+.top h1{margin:0 10px 0 0;font-family:var(--fm);font-size:18px;font-weight:400;flex:1}
+.tSearch{width:235px;height:32px;border-radius:6px;background:rgb(238,241,249);display:flex;align-items:center;gap:6px;padding:0 12px;font-size:13px;color:var(--lite)}
+.tPlus{width:28px;height:28px;margin-left:12px;border:1px solid var(--pri);border-radius:6px;background:rgb(240,241,255);display:grid;place-items:center;color:var(--pri)}
+.tIcons{display:flex;gap:16px;margin-left:16px;align-items:center;color:var(--mut)}
+.tAv{width:28px;height:28px;border-radius:50%;background:#d9dce8;position:relative}
+.tAv:after{content:"!";position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:rgb(56,190,53);border:2px solid #fff;color:#fff;font-size:10px;display:grid;place-items:center}
+
+.row{flex:1;display:flex;min-height:0}
+.page{flex:1;display:flex;flex-direction:column;min-width:0}
+.rHead{height:73px;flex-shrink:0;display:flex;align-items:center;padding:12px;border-bottom:1px solid var(--line);gap:12px;background:#fff}
+.back{width:30px;height:30px;display:grid;place-items:center;color:var(--mut);margin-left:8px}
+.rAv{width:48px;height:48px;border-radius:8px;background:rgb(232,234,244);color:var(--mut);font-size:20px;display:grid;place-items:center}
+.rName{flex:1;min-width:0}
+.rName .n{font-family:var(--fs);font-size:20px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rName .n em{font-style:normal;font-family:var(--fr);font-size:18px}
+.rName .n a{font-family:var(--fr);font-size:15px;color:var(--pri);text-decoration:none}
+.rName .tg{display:flex;align-items:center;gap:4px;margin-top:2px;color:var(--txt)}
+.ziaC{width:32px;height:32px;border-radius:50%;border:1px solid var(--btnBd);display:grid;place-items:center;color:var(--pri);font-size:11px;font-family:var(--fm);margin-right:8px;position:relative}
+.ziaC:after{content:"";position:absolute;right:-13px;top:6px;height:20px;border-right:1px solid var(--line)}
+.navArrows{display:flex;gap:14px;margin:0 8px 0 10px;color:var(--mut)}
+
+.body{flex:1;display:flex;min-height:0}
+.rl{width:220px;flex-shrink:0;overflow:auto;padding:12px 20px;background:#fff;box-shadow:rgba(208,221,234,.45) 0 8px 6px}
+.rl h4{margin:0 0 12px;font-family:var(--fs);font-weight:400;font-size:15px;display:flex;align-items:center;gap:10px}
+.rlI{height:32px;display:flex;align-items:center;cursor:pointer}
+.rlI:hover{color:var(--pri)}
+.cnt{margin-left:5px;padding:2px 5px;border-radius:7px;background:rgb(243,245,255);font-family:var(--fm);font-size:13px}
+.lnk{color:var(--pri);cursor:pointer;display:block;margin:8px 0 0 0}
+
+.dv{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--work)}
+.tabsBar{height:61px;flex-shrink:0;display:flex;align-items:center;padding:12px;box-shadow:rgba(50,80,114,.15) 0 4px 3px;position:relative;z-index:2;background:var(--work)}
+.lp{width:36px;height:36px;border-radius:20px;border:1px solid rgb(121,120,131);background:rgb(223,228,239);display:grid;place-items:center;margin-right:12px}
+.tHead{display:flex;padding:2px 3px;border:1px solid var(--line);border-radius:50px;background:#fff}
+.tab{height:31px;padding:0 20px;font-size:15px;border-radius:20px;border:1px solid transparent;color:var(--txt)}
+.tab.on{background:rgb(235,237,255);border-color:rgb(163,172,255);color:rgb(32,33,35)}
+.lu{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+.scroll{flex:1;overflow:auto;padding:12px}
+.card{background:#fff;border-radius:8px;margin-bottom:12px}
+.cardH{display:flex;align-items:center;gap:12px;padding:8px 20px;min-height:43px;border-bottom:1px solid rgb(214,214,227)}
+.cardH .t{font-family:var(--fs);font-size:14px;color:rgb(32,33,35)}
+.cardH .h{color:rgb(188,194,214)}
+.cardH .r{margin-left:auto;display:flex;gap:8px}
+.fGrid{display:grid;grid-template-columns:1fr 1fr;padding:10px 20px 14px;column-gap:40px}
+.f{display:flex;align-items:center;min-height:44px}
+.f .l{width:142px;flex-shrink:0;padding:9px 17px 9px 0;color:var(--mut)}
+.f .v{flex:1;padding:8px 30px 8px 12px;border:1px solid transparent;border-radius:6px;position:relative}
+.f .v:hover{border-color:var(--line)}
+.f .v a{color:var(--pri);text-decoration:none}
+.f .v .sub2{font-size:13px;line-height:21px}
+.ph{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:rgb(220,247,235);color:rgb(26,155,91);font-size:12px}
+.empty{padding:14px 20px;color:var(--mut)}
+
+.foot{height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--work);border-top:1px solid var(--line)}
+.foot .lbl{margin-left:auto;color:var(--txt);white-space:nowrap}
+.foot{overflow:hidden}
+.foot>*{flex-shrink:0}
+#vLbl{max-width:170px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vSel{height:32px;min-width:150px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgb(206,208,225);border-radius:6px;background:#fff}
+.vSel:after{content:"";border:4px solid transparent;border-top:5px solid var(--mut);margin-top:5px}
+.cvBtn{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--btnBd);border-radius:6px;background:linear-gradient(#fff,rgb(241,240,247))}
+.cvBtn:hover{border-color:rgb(180,186,214)}
+.toTop{position:absolute;right:28px;bottom:76px;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid rgb(197,196,211);display:grid;place-items:center;color:var(--mut)}
+
+.sBar{height:28px;display:flex;align-items:stretch;background:#fff;box-shadow:rgba(0,0,0,.2) 0 0 6px;font-size:12px;position:relative;z-index:5}
+.sBar .l{display:flex;width:290px}
+.sBar .l div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-family:var(--fb);color:rgb(98,114,130);gap:1px}
+.sBar .r{margin-left:auto;display:flex}
+.sBar .r div{width:49px;display:grid;place-items:center;border-top:1px solid rgb(197,196,211);border-left:1px solid rgb(197,196,211);margin-top:-1px;color:var(--mut)}
+.sBar .help{width:60px!important;background:linear-gradient(107.59deg,rgb(171,117,229) 14.97%,rgb(120,117,230) 62.04%);color:#fff;font-family:var(--fm);font-size:11px;display:flex!important;gap:3px;align-items:center;justify-content:center}
+
+/* ---------- dropdowns (lyte-drop-box) ---------- */
+.dd{position:relative}
+.dBox{position:absolute;display:none;background:#fff;border:1px solid rgb(206,208,225);border-radius:6px;box-shadow:rgba(0,0,0,.15) 0 -2px 8px;z-index:10020;padding:1px 0;overflow:hidden}
+.dBox.open{display:block}
+.dSearch{padding:10px}
+.dSearch div{position:relative;border:1px solid var(--pri);border-radius:6px;box-shadow:rgba(76,94,253,.5) 0 0 6px}
+.dSearch input{width:100%;border:0;outline:0;padding:7px 30px;font:inherit;background:transparent}
+.dSearch svg{position:absolute;left:10px;top:8px;color:var(--mut)}
+.dList{padding:5px 0;max-height:220px;overflow:auto}
+.dI{position:relative;margin:0 6px;padding:8px 25px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.dI:hover{background:rgb(240,244,252)}
+.dI.sel{background:rgb(240,244,252);font-family:var(--fs)}
+.dI.sel:before{content:"";position:absolute;left:9px;top:12px;width:8px;height:4px;border-left:1.6px solid var(--txt);border-bottom:1.6px solid var(--txt);transform:rotate(-45deg)}
+.dI.cta{color:var(--pri)}
+
+/* ---------- Canvas AI (exact computed styles) ---------- */
+/* prompt bar */
+.cvBar{position:absolute;left:50%;transform:translateX(-50%);bottom:68px;width:640px;display:none;flex-direction:column;align-items:center;gap:16px;z-index:101}
+.cvBar.open{display:flex}
+.cvBarBox{position:relative;width:100%;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.55);border-radius:12px;box-shadow:rgba(16,27,59,.18) 0 10px 34px,rgba(255,255,255,.6) 0 1px 0 inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cvBarBox:before{content:"";position:absolute;inset:-1px;border-radius:12px;padding:1.5px;background:linear-gradient(90deg,#2F7EFE,#A11DFF,#FF1F80,#1BCC6E,#2F7EFE);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.75}
+.cvBarIn{display:flex;align-items:flex-start;gap:10px;padding:8px 8px 8px 14px;min-height:52px}
+.cvBarIn>.grip{margin-top:2px}
+.cvBarIn>svg{margin-top:10px;flex:0 0 auto}
+.cvTools .sep{width:1px;height:20px;background:rgb(226,229,238);margin:0 -2px 0 2px}
+.cvTools .hBtn.min{width:32px;height:32px;border-radius:8px;color:var(--lite)}
+.cvTools .hBtn.min:hover{color:var(--txt);background:rgb(241,243,248)}
+.grip{width:18px;height:32px;margin-left:-6px;display:flex;align-items:center;justify-content:center;color:rgb(185,193,218);border-radius:5px;cursor:grab}
+.cvField{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.cvField textarea{flex:1;min-width:200px;padding:9px 0;border:0;outline:0;resize:none;font:inherit;font-size:14px;line-height:18px;height:36px;max-height:126px;background:transparent;color:var(--txt)}
+.cvField textarea::placeholder{color:var(--lite)}
+.cvTools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.chip{padding:5px 12px;font-size:14px;line-height:16px;color:var(--txt);background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.5);border-radius:100px;box-shadow:rgba(16,27,59,.14) 0 4px 14px;white-space:nowrap}
+.chip:hover{background:#fff}
+/* model picker */
+.mSel{display:flex;align-items:center;gap:6px;height:30px;max-width:156px;padding:0 8px 0 12px;font-size:12px;line-height:16px;color:var(--mut);border:1px solid var(--line2);border-radius:30px;background:#fff}
+.mSel .mi{width:20px;height:20px;margin-left:-6px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:4px;background:#fff;overflow:hidden}
+.mSel .mt{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mSel .car{width:11px;height:6px;display:grid;place-items:center;transition:transform .15s}
+.mSel.open .car{transform:rotate(180deg)}
+.mBox{bottom:38px;right:0;width:300px;font-size:13px}
+.mBox .dI{padding:8px 25px 8px 28px;border-radius:10px;font-size:14px}
+.mBox .dI.def{padding-left:25px}
+.mBox .dI.sel:before{left:11px}
+.mGrp{display:flex;align-items:center;gap:8px;margin:6px 8px 2px;padding:10px 8px 4px;border-top:1px solid var(--line2);font-family:var(--fr);font-size:11px;font-weight:600;line-height:14px;letter-spacing:.66px;text-transform:uppercase;cursor:default}
+.mGrp .mi{width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:4px;background:#fff}
+.clip{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--mut);background:#fff;border:1px solid var(--btnBd);border-radius:8px}
+.send{width:32px;height:32px;border-radius:50%;background:rgb(173,179,238);color:#fff;display:grid;place-items:center;transition:background .15s}
+.send.on{background:linear-gradient(135deg,#5767F6,#7a3cf0)}
+.send.lg{width:34px;height:34px}
+.stopB{width:34px;height:34px;border-radius:50%;background:var(--txt);color:#fff;display:grid;place-items:center}
+.hBtn{width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--mut);border-radius:6px}
+.hBtn:hover{background:rgb(241,243,248)}
+.hBtn.min{width:28px;height:28px}
+/* chat panel */
+.cvChat{position:absolute;top:40px;right:22px;width:402px;height:562px;display:none;flex-direction:column;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:10px;box-shadow:rgba(16,27,59,.18) 0 18px 48px;overflow:hidden;z-index:100;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.cvChat.open{display:flex}
+.cvChat.docked{position:relative;top:auto;right:auto;width:380px;height:auto;flex-shrink:0;border-radius:0;border-width:0 0 0 1px;box-shadow:none;background:#fff;backdrop-filter:none}
+.cvChat .rz{position:absolute;width:22px;height:22px;z-index:9}
+.cvChat.docked .rz{display:none}
+.cHead{display:flex;align-items:center;gap:10px;height:49px;padding:0 12px 0 16px;border-bottom:1px solid var(--line2);flex:0 0 auto;cursor:grab}
+.cHead .t{flex:1;font-size:15px;font-weight:600}
+.cHead:hover{background:rgba(241,243,248,.55)}
+.cvChat.docked .cHead{cursor:default}
+.cvChat.docked .cHead:hover{background:none}
+.cvChat.dragging{box-shadow:rgba(16,27,59,.26) 0 24px 60px;user-select:none}
+.cvChat.dragging .cHead{cursor:grabbing}
+.snapLine{position:absolute;right:0;width:4px;border-radius:4px 0 0 4px;background:#2F7EFE;box-shadow:0 0 0 4px rgba(47,126,254,.18),0 0 24px rgba(47,126,254,.55);opacity:0;transform:scaleY(.6);transition:opacity .15s,transform .2s;pointer-events:none;z-index:99}
+.snapLine.on{opacity:1;transform:scaleY(1)}
+.cvChat.snapping{opacity:.85}
+.cMsgs{flex:1 1 auto;overflow:auto;padding:16px}
+.mU{display:flex;flex-direction:column;align-items:flex-end;margin-bottom:8px}
+.mU div{max-width:88%;padding:8px 12px;font-size:13px;line-height:18px;background:rgb(207,215,255);border-radius:12px 12px 4px;white-space:pre-wrap}
+.mA{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:8px}
+.mA div{max-width:88%;padding:8px 12px;font-size:13px;line-height:18px;background:rgb(244,247,255);border-radius:12px 12px 12px 4px;white-space:pre-wrap}
+.mStep{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt);margin:6px 0 14px}
+.mStep i{width:6px;height:6px;border-radius:50%;background:rgb(173,179,238);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.3}}
+.mRes{padding:14px;background:rgb(248,250,255);border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+.badge{display:inline-block;margin:0 0 10px;padding:3px 9px;font-size:12px;font-weight:600;background:#fff;border:1px solid rgb(239,172,106);border-radius:100px}
+.badge.ok{border-color:rgb(110,205,150)}
+.mRes p{margin:0 0 14px;font-size:12.5px;line-height:18px;color:var(--mut)}
+.mRes .bS{height:30px;font-size:13px;font-weight:500;padding:0 14px}
+.thumb{height:96px;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:#fff;margin-bottom:10px}
+.cIn{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--line2)}
+.cIn textarea{display:block;width:100%;height:76px;padding:12px 14px;font:inherit;font-size:14px;line-height:20px;border:1px solid rgb(192,200,226);border-radius:8px;resize:none;outline:0;background:#fff;color:var(--txt)}
+.cIn textarea:focus{border-color:var(--pri)}
+.cIn textarea::placeholder{color:var(--lite)}
+.cRow{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.files{display:flex;flex-wrap:wrap;gap:6px}
+.file{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;font-size:12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--mut)}
+.file b{font-weight:400;cursor:pointer}
+/* minimized pill */
+.cvPill{position:absolute;right:24px;bottom:84px;height:42px;display:none;align-items:center;padding:0 4px 0 0;background:#fff;border:1px solid rgb(206,208,225);border-radius:100px;box-shadow:rgba(16,27,59,.13) 0 6px 20px;z-index:67}
+.cvPill.open{display:flex}
+.cvPill .go{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 14px;font-size:13px;font-weight:600;border-radius:100px}
+.cvPill .x{width:24px;height:24px;display:grid;place-items:center;color:var(--lite);border-radius:50%}
+.cvPill .x:hover{background:rgb(241,243,248)}
+
+/* ---------- generated canvas (rendered in CRM tokens) ---------- */
+.gen{display:none}.gen.on{display:block}
+.band{border-radius:8px;padding:20px 24px;color:#fff;display:flex;align-items:center;gap:16px;margin-bottom:12px;background:linear-gradient(110deg,rgb(18,77,195),rgb(87,103,246) 45%,rgb(161,29,255))}
+.band .av{flex-shrink:0;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid #fff;display:grid;place-items:center;font-size:24px}
+.band .nm{font-family:var(--fs);font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band>div:nth-child(3){min-width:0}
+.band .sb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band .sb{opacity:.85;margin-top:2px}
+.band .bS{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:#fff;border-radius:8px;padding:14px 18px}
+.kpi small{color:var(--mut);font-size:13px}
+.kpi div{font-family:var(--fs);font-size:22px;margin-top:4px}
+.kpi.acc div{color:var(--pri)}
+.cols{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:12px}
+.cols .card{min-width:0;overflow:hidden}
+.f .v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl{padding:6px 20px 12px}
+.fl .f .l{width:110px}
+.lr{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.lr .ic{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgb(235,237,255);color:var(--pri);display:grid;place-items:center;font-size:12px;font-family:var(--fm)}
+.lr .r{margin-left:auto;font-family:var(--fm)}
+.lr .r.m{font-family:var(--fr);color:var(--mut);font-size:13px}
+.pipe{display:flex;gap:6px;padding:14px 20px}
+.pipe div{flex:1;text-align:center;padding:9px 6px;border-radius:6px;background:rgb(243,245,255);font-size:12px;color:var(--mut)}
+.pipe .on{background:var(--pri);color:#fff}
+.pipe .dn{background:rgb(235,237,255);color:var(--pri)}
+.themeDark .scroll{background:rgb(20,27,45)}
+.themeDark .card,.themeDark .kpi{background:rgb(30,39,64);color:rgb(226,231,245)}
+.themeDark .cardH{border-color:rgb(48,60,92)}.themeDark .cardH .t{color:#fff}.themeDark .lr{border-color:rgb(48,60,92)}
+.themeDark .band{background:linear-gradient(110deg,rgb(30,39,64),rgb(49,68,111))}
+.themePaper .scroll{background:rgb(250,248,243)}
+.themePaper .card,.themePaper .kpi{border:1px solid rgb(231,225,212)}
+.themePaper .band{background:#fff;color:var(--txt);border:1px solid rgb(231,225,212)}
+.themePaper .band .bS{background:linear-gradient(#fff,rgb(241,240,247));color:var(--txt);border-color:var(--btnBd)}
+.themePaper .band .av{background:rgb(232,234,244);border-color:rgb(232,234,244);color:var(--mut)}
+
+/* ---------- Select Canvas ---------- */
+.ov{position:fixed;inset:0 0 28px 0;display:none;z-index:200;background:#fff}
+.ov.open{display:flex}
+.scL{width:265px;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fff}
+.scL h2{margin:0;padding:18px 20px 14px;font-family:var(--fs);font-weight:400;font-size:20px;display:flex;align-items:center;gap:14px}
+.seg2{display:flex;margin:0 20px 14px;padding:2px;border:1px solid var(--line);border-radius:50px;width:max-content}
+.seg2 span{padding:4px 12px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid transparent}
+.seg2 .on{background:rgb(235,237,255);border-color:rgb(163,172,255)}
+.split{display:flex;margin:0 20px 14px;position:relative}
+.split .bP:first-child{flex:1;border-radius:6px 0 0 6px}
+.split .bP.car{border-radius:0 6px 6px 0;border-left:1px solid rgba(255,255,255,.5);padding:0 10px}
+.tList{flex:1;overflow:auto;padding:0 20px 20px;display:flex;flex-direction:column;gap:14px}
+.tp{height:150px;flex-shrink:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;position:relative;background:#fff}
+.tp:hover{border-color:rgb(163,172,255)}
+.tp.sel{border-color:var(--pri)}
+.tp.sel:after{content:"";position:absolute;right:8px;bottom:8px;width:22px;height:22px;border-radius:50%;background:var(--pri) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.tp .h{height:32px}.tp .ln{height:7px;margin:8px 10px;border-radius:3px;background:rgb(238,241,249)}
+.tp .nm{position:absolute;left:10px;bottom:7px;font-size:11px;color:var(--mut)}
+.scR{flex:1;display:flex;flex-direction:column;background:var(--work);min-width:0}
+.scHead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;font-size:16px;background:#fff}
+.pvWrap{flex:1;margin:0 20px;border:2px solid rgb(201,214,245);border-radius:8px;background:#fff;overflow:auto;min-height:0}
+.pvEmpty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--mut);font-size:15px}
+.spin{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;position:relative;font-family:var(--fs);font-size:22px;color:var(--pri)}
+.spin:before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgb(238,241,249);border-top-color:#A11DFF;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.scF{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;visibility:hidden}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--txt);color:#fff;padding:9px 16px;border-radius:6px;font-size:13px;z-index:999;display:none}
+.mockCtls{position:fixed;left:440px;top:13px;z-index:300;display:flex;gap:8px}
+.mockCtl{background:#fff;border:1px dashed rgb(163,172,255);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--mut)}
+/* inline banner (input bar + chat) - matches CRM informational banner */
+.cvErr{display:none;align-items:center;gap:16px;min-height:52px;padding:12px 14px 12px 16px;background:rgb(255,254,234);border:1px solid rgb(232,229,197);border-radius:6px;font-size:14px;line-height:20px;color:rgb(68,71,82);animation:errIn .18s ease-out}
+.cvErr.on{display:flex}
+.cvBarBox .cvErr{margin:8px 8px 0}
+.cvErr .ic{color:rgb(92,98,122);flex:0 0 auto;align-self:flex-start;margin-top:2px}
+.cvErr .tx{flex:1;min-width:0}
+.cvErr b{font-family:var(--fm);font-weight:500}
+.cvErr .acts{display:flex;gap:16px;margin-top:4px}
+.cvErr .acts button{font-family:var(--fm);font-size:14px;color:var(--pri)}
+.cvErr .acts button:hover{text-decoration:underline}
+.cvErr .x{width:24px;height:24px;display:grid;place-items:center;border-radius:4px;color:rgb(60,64,80);flex:0 0 auto;align-self:flex-start}
+.cvErr .x:hover{background:rgba(60,64,80,.07)}
+@keyframes errIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- shared Canvas AI glyph (exact SVG from CRM) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cvg" x1="8.0114" y1="4.51445" x2="3.25349" y2="10.9561" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7EFE"/><stop offset="1" stop-color="#A11DFF"/></linearGradient>
+<symbol id="cvMark" viewBox="0 0 17 16"><path d="M11.9925 13.0166L9.16113 7L10.5768 8.06175L11.9925 7L13.4081 8.06175L15.1777 7L11.9925 13.0166Z" fill="none" stroke="#FF1F80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.66675 10.0002L11.1667 13.5002C11.6667 14 12.1667 14 12.6667 13.5002L15.6667 8.00003C15.5849 7.92718 11.4122 13.1033 9.66675 10.0002Z" fill="#1BCC6E"/><path d="M8.16675 3.86302C8.02017 3.75733 7.83694 3.65165 7.61707 3.5109C7.39701 3.38752 7.10403 3.2643 6.75572 3.15862C6.40759 3.05293 5.96784 3 5.4363 3C4.81333 3 4.24532 3.10569 3.71397 3.31706C3.18243 3.52843 2.74268 3.82779 2.35791 4.21531C1.97295 4.60282 1.69811 5.07833 1.47823 5.62428C1.25836 6.18795 1.16675 6.80436 1.16675 7.49124C1.16675 8.21334 1.27668 8.84746 1.47823 9.41095C1.67978 9.97461 1.97295 10.4324 2.33958 10.8199C2.70604 11.2074 3.12746 11.4893 3.62235 11.7005C4.11707 11.9118 4.6301 12 5.19811 12C5.5281 12 5.83958 11.9823 6.11442 11.9471C6.38926 11.9118 6.64578 11.8591 6.86565 11.7886C7.08571 11.7182 7.3054 11.6125 7.50713 11.4893C7.70868 11.3659 7.91023 11.225 8.11178 11.049" fill="none" stroke="url(#cvg)" stroke-width="2.33331" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icClip" viewBox="0 0 24 24"><path d="M21.4 11.05 12.25 20.2a5.5 5.5 0 0 1-7.78-7.78l9.2-9.2a3.67 3.67 0 0 1 5.18 5.19l-9.19 9.19a1.83 1.83 0 1 1-2.6-2.6l8.5-8.48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icUp" viewBox="0 0 24 24"><path d="M12 5v14M5.8 11.2 12 5l6.2 6.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icMin" viewBox="0 0 16 16"><path d="M4.5 5.5 8 9l3.5-3.5M4 12.5h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icPlus" viewBox="0 0 16 16"><path d="M8 3.2v9.6M3.2 8h9.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="icDock" viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 2.75h2.75a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H9.5z" fill="currentColor"/></symbol><symbol id="icFloat" viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="7.5" y="7.5" width="4.75" height="3.75" rx="1" fill="currentColor"/></symbol><symbol id="icExp" viewBox="0 0 16 16"><path d="M6 2H2v4M10 14h4v-4M14 6V2h-4M2 10v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icX" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="icGrip" viewBox="0 0 10 16"><circle cx="2.5" cy="3" r="1.2" fill="currentColor"/><circle cx="7.5" cy="3" r="1.2" fill="currentColor"/><circle cx="2.5" cy="8" r="1.2" fill="currentColor"/><circle cx="7.5" cy="8" r="1.2" fill="currentColor"/><circle cx="2.5" cy="13" r="1.2" fill="currentColor"/><circle cx="7.5" cy="13" r="1.2" fill="currentColor"/></symbol>
+<symbol id="icCar" viewBox="0 0 11 6"><path d="M1 1l4.5 4L10 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="icSearch" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="icChev" viewBox="0 0 11 6"><path d="M1 5l4.5-4L10 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="icFold" viewBox="0 0 14 13"><path d="M1 2.5c0-.8.6-1.5 1.4-1.5h3l1.4 1.6h4.8c.8 0 1.4.6 1.4 1.4v6.5c0 .8-.6 1.5-1.4 1.5H2.4c-.8 0-1.4-.7-1.4-1.5z" fill="rgb(90,120,255)"/></symbol>
+<symbol id="zia" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 10l-5.4 4.2L17.5 21 12 17.2 6.5 21l1.9-6.8L3 10l6.8-1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="openai" viewBox="0 0 24 24"><path d="M12 3.5a4 4 0 0 1 4 4v1.2l1-.6a4 4 0 1 1 4 6.9M12 20.5a4 4 0 0 1-4-4v-1.2l-1 .6a4 4 0 1 1-4-6.9M8 7.5l8 4.6M16 16.5l-8-4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div class="app">
+ <!-- ============ SIDEBAR ============ -->
+ <aside class="side">
+  <div class="sTop"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 15a5 5 0 0 1 4-8 6 6 0 0 1 11 3 4 4 0 0 1-1 8H8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span class="appName">Zoho CRM</span><span class="sIco"><svg width="18" height="16" viewBox="0 0 18 16"><rect x="1" y="1.5" width="16" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 2v12" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
+  <div class="nav">
+   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 7l6-5 6 5v7H2z" fill="none" stroke="rgb(90,120,255)" stroke-width="1.5" stroke-linejoin="round"/></svg>Home</div>
+   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="rgb(255,118,33)" stroke-width="1.5"/><path d="M5 8h6" stroke="rgb(255,118,33)" stroke-width="1.5"/></svg>Workqueue</div>
+   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 14V8M8 14V3M13 14v-4" stroke="rgb(255,94,94)" stroke-width="1.8" stroke-linecap="round"/></svg>Reports</div>
+   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="rgb(181,108,255)" stroke-width="1.5"/><path d="M8 2v6h6" fill="none" stroke="rgb(181,108,255)" stroke-width="1.5"/></svg>Analytics</div>
+   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="3" fill="none" stroke="rgb(255,176,32)" stroke-width="1.5"/><circle cx="6" cy="8.5" r="1" fill="rgb(255,176,32)"/><circle cx="10" cy="8.5" r="1" fill="rgb(255,176,32)"/></svg>Agents<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
+   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 9l6-6M6 12l7-7M5 5l6 6" stroke="rgb(255,197,61)" stroke-width="1.5" stroke-linecap="round"/></svg>MCP</div>
+  </div>
+  <div class="sSec">
+   <div class="ts"><b>CT</b><span>CRM Teamspace</span><svg width="10" height="6"><path d="M0 0h10L5 6z" fill="currentColor"/></svg><svg class="dots" width="14" height="4"><circle cx="2" cy="2" r="1.6" fill="currentColor"/><circle cx="7" cy="2" r="1.6" fill="currentColor"/><circle cx="12" cy="2" r="1.6" fill="currentColor"/></svg></div>
+   <div class="sSearch"><svg width="15" height="15"><use href="#icSearch"/></svg>Search</div>
+   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Sales<svg class="chev" width="11" height="6"><use href="#icChev"/></svg></div>
+   <div class="sub">Leads</div><div class="sub on">Contacts</div><div class="sub">Accounts</div><div class="sub">Deals</div><div class="sub">Forecasts</div><div class="sub">Documents</div><div class="sub">Campaigns</div>
+   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Activities<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
+   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Inventory<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
+   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Support<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
+   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Integrations<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
+   <div class="lone">LeadChain</div><div class="lone">Services</div><div class="lone">Projects</div><div class="lone">Voice of the Customer</div>
+  </div>
+ </aside>
+
+ <!-- ============ MAIN ============ -->
+ <section class="main" id="main">
+  <div class="top"><h1>Contacts</h1>
+   <div class="tSearch"><svg width="15" height="15" style="color:var(--mut)"><use href="#icSearch"/></svg>Search records</div>
+   <div class="tPlus"><svg width="12" height="12"><use href="#icPlus"/></svg></div>
+   <div class="tIcons"><svg width="18" height="18"><use href="#zia"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 13V8a5 5 0 0 1 10 0v5l1 1.5H3z M7 16h4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="3" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h14M6 1.5v3M12 1.5v3" stroke="currentColor" stroke-width="1.4"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 6l2-4h10l2 4v2a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0zM3 9v7h12V9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.5v2.5M9 14v2.5M1.5 9H4M14 9h2.5M3.7 3.7l1.8 1.8M12.5 12.5l1.8 1.8M3.7 14.3l1.8-1.8M12.5 5.5l1.8-1.8" stroke="currentColor" stroke-width="1.4"/></svg><span class="tAv"></span><svg width="18" height="18" viewBox="0 0 18 18"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/></g></svg></div>
+  </div>
+
+  <div class="row">
+   <div class="page" id="page">
+    <div class="rHead">
+     <span class="back"><svg width="17" height="14" viewBox="0 0 17 14"><path d="M7 1L1 7l6 6M1 7h15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+     <div class="rAv">K</div>
+     <div class="rName"><div class="n">Kris Marrier (Sample) <em>-</em> <a href="#">King (Sample)</a></div><div class="tg"><svg width="19" height="18" viewBox="0 0 19 18"><path d="M2 3v5l8 8 6-6-8-8H3z" fill="var(--mut)"/><circle cx="5.5" cy="5.5" r="1.3" fill="#fff"/></svg>Add Tags</div></div>
+     <span class="ziaC">Zia</span>
+     <button class="bP">Send Email</button><button class="bS">Edit</button><button class="bS" style="padding:0 13px"><svg width="17" height="4"><circle cx="2" cy="2" r="1.8" fill="currentColor"/><circle cx="8.5" cy="2" r="1.8" fill="currentColor"/><circle cx="15" cy="2" r="1.8" fill="currentColor"/></svg></button>
+     <span class="navArrows"><svg width="8" height="14" viewBox="0 0 8 14" style="opacity:.4"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><svg width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+    </div>
+    <div class="body">
+     <div class="rl">
+      <h4>Related List <svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 2h11M1 5h11M1 8h11" stroke="var(--mut)" stroke-width="1.4"/></svg></h4>
+      <div class="rlI">Notes<span class="cnt">2</span></div><div class="rlI">Attachments</div><div class="rlI">Cadences</div><div class="rlI">Deals<span class="cnt">1</span></div><div class="rlI">Open Activities<span class="cnt">2</span></div><div class="rlI">Closed Activities</div><div class="rlI">Invited Meetings</div><div class="rlI">Products</div><div class="rlI">Cases</div><div class="rlI">Quotes</div><div class="rlI">Sales Orders</div><div class="rlI">Purchase Orders</div><div class="rlI">Emails</div><div class="rlI">Invoices</div><div class="rlI">Campaigns</div><div class="rlI">Social</div><div class="rlI">Reporting Contacts</div>
+      <span class="lnk">Add Related List</span>
+      <h4 style="margin-top:24px">Links <svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 2h11M1 5h11M1 8h11" stroke="var(--mut)" stroke-width="1.4"/></svg></h4><span class="lnk">Add Link</span>
+     </div>
+     <div class="dv" id="dv">
+      <div class="tabsBar"><span class="lp"><svg width="15" height="14" viewBox="0 0 15 14"><rect x="1" y="1" width="13" height="12" rx="2" fill="none" stroke="var(--txt)" stroke-width="1.3"/><path d="M5 1v12" stroke="var(--txt)" stroke-width="1.3"/></svg></span>
+       <div class="tHead"><button class="tab on">Overview</button><button class="tab">Timeline</button></div>
+       <span class="lu"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Last Update : 11 day(s) ago</span></div>
+      <div class="scroll" id="scroll">
+       <div id="std">
+        <div class="card"><div class="cardH"><span class="t">Contact Information</span></div>
+         <div class="fGrid">
+          <div class="f"><span class="l">Contact Owner</span><span class="v">Ashok</span></div><div class="f"><span class="l">Vendor Name</span><span class="v"></span></div>
+          <div class="f"><span class="l">Email</span><span class="v"><a href="#">krismarrier@noemail.invalid</a></span></div><div class="f"><span class="l">Title</span><span class="v">Quality Engineer</span></div>
+          <div class="f"><span class="l">Phone</span><span class="v">555-555-5555<span class="ph">✆</span></span></div><div class="f"><span class="l">Department</span><span class="v">Engineering</span></div>
+          <div class="f"><span class="l">Mobile</span><span class="v">555-555-5555<span class="ph">✆</span></span></div><div class="f"><span class="l">Home Phone</span><span class="v"></span></div>
+          <div class="f"><span class="l">Lead Source</span><span class="v">Trade Show</span></div><div class="f"><span class="l">X Profile</span><span class="v"><a href="#">krismarrier_sample</a></span></div>
+          <div class="f"><span class="l">Created By</span><span class="v">Ashok<div class="sub2">Tue, 24 Nov 2026 03:10 PM</div></span></div><div class="f"><span class="l">Modified By</span><span class="v">Ashok<div class="sub2">Tue, 24 Nov 2026 03:10 PM</div></span></div>
+         </div></div>
+        <div class="card"><div class="cardH"><span class="t">Address Information</span><span class="r"><button class="bS">Locate Map</button></span></div>
+         <div class="fGrid"><div class="f"><span class="l">Mailing Street</span><span class="v">228 Runamuck Pl #2808</span></div><div class="f"><span class="l">Other Street</span><span class="v"></span></div><div class="f"><span class="l">Mailing City</span><span class="v">Baltimore</span></div><div class="f"><span class="l">Other City</span><span class="v"></span></div><div class="f"><span class="l">Mailing State</span><span class="v">MD</span></div><div class="f"><span class="l">Mailing Zip</span><span class="v">21224</span></div></div></div>
+        <div class="card"><div class="cardH"><span class="t">Notes</span><span class="r"><span style="color:var(--pri);cursor:pointer">Add Note</span></span></div><div class="lr"><span class="ic">A</span>Follow up on Q1 renewal<span class="r m">2 days ago</span></div><div class="lr" style="border:0"><span class="ic">A</span>Interested in the Pro plan<span class="r m">5 days ago</span></div></div>
+        <div class="card"><div class="cardH"><span class="t">Reporting Contacts</span><span class="h">Hierarchy View</span><span class="r"><button class="bO">New</button></span></div><div class="empty">No records found</div></div>
+       </div>
+       <div class="gen" id="gen"></div>
+      </div>
+      <div class="foot">
+       <button class="bP">Add Related List</button>
+       <span class="lbl">Record detail page views :</span>
+       <div class="dd"><button class="vSel" id="vSel" onclick="tog('vBox')"><span id="vLbl">Standard View</span></button>
+        <div class="dBox" id="vBox" style="bottom:38px;left:-180px;width:338px">
+         <div class="dSearch"><div><svg width="15" height="15"><use href="#icSearch"/></svg><input id="vQ" placeholder="Search" oninput="renderViews()"></div></div>
+         <div class="dList" id="vList"></div></div></div>
+       <button class="cvBtn" title="Design your page without Coding" onclick="openBar()"><svg width="17" height="16"><use href="#cvMark"/></svg></button>
+       <button class="bS" onclick="openGal()">Create a custom record page</button>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div id="dock" style="display:flex"></div>
+  </div>
+
+  <button class="toTop" id="toTop"><svg width="11" height="6"><use href="#icChev"/></svg></button>
+
+  <!-- ===== Canvas AI prompt bar ===== -->
+  <div class="cvBar" id="cvBar">
+   <div class="cvBarBox"><div class="cvErr" id="pErr" role="alert"></div><div class="cvBarIn">
+    <button class="grip"><svg width="10" height="16"><use href="#icGrip"/></svg></button>
+    <svg width="17" height="16"><use href="#cvMark"/></svg>
+    <div class="cvField">
+     <textarea id="pT" placeholder="Describe the page you want" oninput="sync()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submit('p')}"></textarea>
+     <div class="cvTools">
+      <div class="dd"><button class="mSel" onclick="tog('mBox1',this)"><span class="mi mIco"></span><span class="mt mLbl">Agent default</span><span class="car"><svg width="11" height="6"><use href="#icCar"/></svg></span></button><div class="dBox mBox" id="mBox1"></div></div>
+      <button class="clip" title="Attach" onclick="attach('pF')"><svg width="17" height="17"><use href="#icClip"/></svg></button>
+      <button class="send" id="pS" onclick="submit('p')"><svg width="18" height="18"><use href="#icUp"/></svg></button>
+      <span class="sep"></span>
+      <button class="hBtn min" title="Minimize" onclick="minimizeBar()"><svg width="16" height="16"><use href="#icMin"/></svg></button>
+     </div>
+     <div class="files" id="pF" style="width:100%"></div>
+    </div>
+   </div></div>
+   <div class="chips" id="chips"></div>
+  </div>
+
+  <!-- ===== Canvas AI chat panel ===== -->
+  <div class="cvChat" id="cvChat">
+   <span class="rz" style="left:0;top:0;cursor:nwse-resize"></span><span class="rz" style="right:0;top:0;cursor:nesw-resize"></span><span class="rz" style="left:0;bottom:0;cursor:nesw-resize"></span><span class="rz" style="right:0;bottom:0;cursor:nwse-resize"></span>
+   <div class="cHead"><svg width="17" height="16"><use href="#cvMark"/></svg><span class="t">Canvas AI</span>
+    <button class="hBtn" title="New chat" onclick="newChat()"><svg width="15" height="15"><use href="#icPlus"/></svg></button>
+    <button class="hBtn" id="dockB" title="Dock to right" onclick="toggleDock()"><svg width="15" height="15"><use id="dockIc" href="#icDock"/></svg></button>
+    <button class="hBtn min" title="Minimize" onclick="minimize()"><svg width="15" height="15"><use href="#icMin"/></svg></button></div>
+   <div class="cMsgs" id="msgs"></div>
+   <div class="cIn">
+    <div class="cvErr" id="cErr" role="alert"></div>
+    <textarea id="cT" placeholder="Describe the page — e.g. colorful cards, one per field group" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submit('c')}"></textarea>
+    <div class="files" id="cF"></div>
+    <div class="cRow">
+     <div class="dd"><button class="mSel" onclick="tog('mBox2',this)"><span class="mi mIco"></span><span class="mt mLbl">Agent default</span><span class="car"><svg width="11" height="6"><use href="#icCar"/></svg></span></button><div class="dBox mBox" id="mBox2"></div></div>
+     <button class="clip" onclick="attach('cF')"><svg width="17" height="17"><use href="#icClip"/></svg></button>
+     <span id="cAct"><button class="send lg on" onclick="submit('c')"><svg width="18" height="18"><use href="#icUp"/></svg></button></span>
+    </div>
+   </div>
+  </div>
+
+  <!-- ===== minimized pill ===== -->
+  <div class="cvPill" id="cvPill"><button class="go" onclick="restore()"><svg width="17" height="16"><use href="#cvMark"/></svg>Canvas AI</button><button class="x" onclick="closeAll()"><svg width="10" height="10"><use href="#icX"/></svg></button></div>
+ </section>
+</div>
+
+<div class="sBar"><div class="l"><div>📌<span>My Pins</span></div><div>💬<span>Chats</span></div><div>👥<span>Contacts</span></div></div>
+ <div class="r"><div>⌘</div><div>📣</div><div>🏆</div><div>🗒</div><div><svg width="18" height="14"><use href="#zia"/></svg></div><div>⏰</div><div>↺</div><div>♿</div><div class="help">? Help</div></div></div>
+
+<!-- ===== Select Canvas ===== -->
+<div class="ov" id="gal">
+ <div class="scL"><h2><span style="cursor:pointer;color:var(--mut)" onclick="closeGal()"><svg width="17" height="14" viewBox="0 0 17 14"><path d="M7 1L1 7l6 6M1 7h15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Select Canvas</h2>
+  <div class="seg2"><span class="on" onclick="filt(this,0)">All</span><span onclick="filt(this,1)">My Organization Canvas</span></div>
+  <div class="split"><button class="bP" onclick="toast('Opening blank Canvas builder…')">Create Blank Canvas</button><button class="bP car" onclick="tog('impBox')"><svg width="10" height="6"><path d="M0 0h10L5 6z" fill="#fff"/></svg></button>
+   <div class="dBox" id="impBox" style="top:36px;right:0;width:150px"><div class="dList"><div class="dI" onclick="toast('Import canvas — choose an exported canvas file');tog('impBox')">Import canvas</div></div></div></div>
+  <div class="tList" id="tList"></div></div>
+ <div class="scR"><div class="scHead"><span id="pvT">&nbsp;</span><span style="cursor:pointer;color:var(--mut)" onclick="closeGal()"><svg width="12" height="12"><use href="#icX"/></svg></span></div>
+  <div class="pvEmpty" id="pv"><svg width="150" height="120" viewBox="0 0 150 120"><rect x="20" y="20" width="90" height="70" rx="8" fill="rgb(220,228,250)"/><rect x="30" y="30" width="45" height="38" rx="4" fill="#fff" stroke="var(--pri)" stroke-dasharray="3 3"/><rect x="85" y="30" width="18" height="50" rx="3" fill="#fff"/><circle cx="28" cy="27" r="2.5" fill="#ff6b6b"/><circle cx="36" cy="27" r="2.5" fill="#ffc94d"/></svg>Select a Canvas to Preview</div>
+  <div class="scF" id="scF"><button class="bS" onclick="closeGal()">Cancel</button><button class="bS" onclick="toast('Opening in Canvas builder…')">Edit</button><button class="bP" onclick="applyTpl()">Save</button></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="mockCtls"><label class="mockCtl"><input type="checkbox" id="fail"> Simulate “Could not generate”</label><label class="mockCtl"><input type="checkbox" id="limit"> Simulate “Canvas limit reached”</label></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PROMPTS={
+ 'Describe the page':'',
+ 'KPI dashboard':'Open with a bold gradient identity band — back button first, then avatar, then the record name as the largest text, key actions right-aligned, all chrome light so it reads on the gradient. Below it a four-tile KPI strip: each tile is a small muted caption above a large bold figure, the most important figure in the accent colour. Then two columns: a narrow rail with the key field groups, a wide working pane tabbed with overview, activities and all-fields. Every section — field cards AND related lists — uses the same card surface with the same border and radius. Related lists get designed rows matching what the data is: a money list shows name and amount, a people list shows avatar and name.',
+ 'Dark workspace':'A dark, focused workspace: deep navy background, cards a step lighter with subtle borders, the record name large in white, one vivid accent for primary actions and key figures. Field groups as compact cards in a two-column grid, related lists below as dense rows.',
+ 'Minimal paper':'A calm, paper-like page: warm off-white background, hairline borders, no shadows, generous spacing. Field groups read like a printed document; related lists are simple lists with light dividers.',
+ 'Pipeline view':'Lead with where this contact stands: a stage tracker across the top showing the open deal\'s pipeline with the current stage highlighted, then deal amount and closing date as headline figures. Below, activities and notes in a timeline, key fields in a side rail.'};
+const MODELS=[['Agent default',null],['G','Zia'],['Zia (default)','zia'],['crm-di-glm47b_30b_it','zia'],['zlabs-qwen35-35B-v1-thinking-MOE','zia'],['G','OpenAI'],['OpenAI (default)','openai'],['gpt-5.6-terra','openai'],['gpt-5.4-mini','openai']];
+let model='Agent default',busy=false,timers=[],docked=false,last='',style='kpi',n=0,cur='Standard View';
+let views=['Standard View','Client property workspace','Contact dossier overview','Terminal contact workspace','Deep ocean contact page','Contact detail with activities','Buyer detail page','Contact overview page','Contact activity overview','Dark contact workspace','Contact workspace'];
+const TPL=[{n:'Gradient profile',h:'linear-gradient(110deg,rgb(18,77,195),rgb(87,103,246),rgb(161,29,255))',s:'kpi',o:1},{n:'Classic record',h:'rgb(238,241,249)',s:'paper',o:1},{n:'Warm sales card',h:'linear-gradient(90deg,#ffe3d4,#fff1e6)',s:'paper',o:0},{n:'Dark console',h:'rgb(30,39,64)',s:'dark',o:0},{n:'Pipeline focus',h:'linear-gradient(90deg,rgb(18,77,195),rgb(87,103,246))',s:'pipe',o:1}];
+
+const ico=t=>t=='zia'?'<svg width="14" height="14" style="color:rgb(90,120,255)"><use href="#zia"/></svg>':t=='openai'?'<svg width="14" height="14"><use href="#openai"/></svg>':'';
+function renderModels(){const typ=(MODELS.find(m=>m[0]==model)||[])[1];
+ document.querySelectorAll('.mBox').forEach(b=>b.innerHTML='<div class="dList" style="max-height:330px">'+MODELS.map(([v,t])=>v=='G'?`<div class="mGrp"><span class="mi">${ico(t=='Zia'?'zia':'openai')}</span>${t}</div>`:`<div class="dI ${t?'':'def'} ${v==model?'sel':''}" onclick="pick('${v}')">${v}</div>`).join('')+'</div>');
+ document.querySelectorAll('.mLbl').forEach(l=>l.textContent=model);
+ document.querySelectorAll('.mIco').forEach(i=>{i.innerHTML=ico(typ);i.style.display=typ?'':'none'})}
+function pick(v){model=v;renderModels();closeDd()}
+function tog(id,btn){const b=$(id),o=b.classList.contains('open');closeDd();if(!o){b.classList.add('open');if(btn)btn.classList.add('open');if(id=='vBox'){$('vQ').value='';renderViews();setTimeout(()=>$('vQ').focus(),0)}}}
+function closeDd(){document.querySelectorAll('.dBox').forEach(b=>b.classList.remove('open'));document.querySelectorAll('.mSel').forEach(b=>b.classList.remove('open'))}
+document.addEventListener('mousedown',e=>{if(!e.target.closest('.dd')&&!e.target.closest('.split'))closeDd()});
+function renderChips(){$('chips').innerHTML=Object.keys(PROMPTS).map(k=>`<button class="chip" onclick="chip('${k}')">${k}</button>`).join('')}
+function chip(k){const t=$('pT');t.value=PROMPTS[k];style={'Dark workspace':'dark','Minimal paper':'paper','Pipeline view':'pipe'}[k]||'kpi';t.focus();sync()}
+function sync(){const t=$('pT');t.style.height='36px';t.style.height=Math.min(t.scrollHeight,126)+'px';$('pS').classList.toggle('on',!!t.value.trim())}
+function attach(id){const f=['reference-layout.png','brand-guide.pdf','screenshot.png'][Math.floor(Math.random()*3)];$(id).insertAdjacentHTML('beforeend',`<span class="file"><svg width="12" height="12"><use href="#icClip"/></svg>${f}<b onclick="this.parentNode.remove()">✕</b></span>`)}
+function openBar(){if($('cvChat').classList.contains('open'))return;if($('cvPill').classList.contains('open')){restore();return}$('cvBar').classList.add('open');$('toTop').style.display='none';$('pT').focus()}
+function closeBar(){$('cvBar').classList.remove('open');$('toTop').style.display=''}
+function openChat(){$('cvChat').classList.add('open');$('cvPill').classList.remove('open');$('toTop').style.display='none'}
+let pillFrom='chat';
+function minimizeBar(){$('cvBar').classList.remove('open');pillFrom='bar';$('cvPill').classList.add('open');$('toTop').style.display='none'}
+function minimize(){if(docked)undock();$('cvChat').classList.remove('open');pillFrom='chat';$('cvPill').classList.add('open')}
+function restore(){$('cvPill').classList.remove('open');if(pillFrom==='bar'){$('cvBar').classList.add('open');$('toTop').style.display='none';$('pT').focus()}else openChat()}
+function closeAll(){stop(true);$('cvPill').classList.remove('open');$('cvBar').classList.remove('open');$('cvChat').classList.remove('open');if(docked)undock();$('toTop').style.display=''}
+function toggleDock(){docked?undock():dock()}
+/* drag the floating chat window by its header */
+let floatPos=null;
+(function(){const c=$('cvChat'),h=c.querySelector('.cHead'),m=$('main'),line=document.createElement('div');let sx,sy,ox,oy,pw,ph,snap=false;
+ line.className='snapLine';m.appendChild(line);
+ const setSnap=v=>{if(v===snap)return;snap=v;line.classList.toggle('on',v);c.classList.toggle('snapping',v)};
+ h.addEventListener('pointerdown',e=>{if(docked||e.button!==0||e.target.closest('button'))return;
+  const r=c.getBoundingClientRect(),pr=c.offsetParent.getBoundingClientRect();
+  sx=e.clientX;sy=e.clientY;ox=r.left-pr.left;oy=r.top-pr.top;pw=pr.width;ph=pr.height;
+  const mr=m.getBoundingClientRect(),dr=$('dock').getBoundingClientRect();line.style.top=(dr.top-mr.top+8)+'px';line.style.bottom='8px';
+  h.setPointerCapture(e.pointerId);c.classList.add('dragging');e.preventDefault()});
+ h.addEventListener('pointermove',e=>{if(!c.classList.contains('dragging'))return;
+  const x=Math.max(0,Math.min(ox+e.clientX-sx,pw-c.offsetWidth)),y=Math.max(0,Math.min(oy+e.clientY-sy,ph-49));
+  c.style.left=x+'px';c.style.top=y+'px';c.style.right='auto';
+  setSnap(e.clientX>=m.getBoundingClientRect().right-48)});
+ const end=e=>{if(!c.classList.contains('dragging'))return;c.classList.remove('dragging');const s=snap;setSnap(false);
+  if(s&&e.type==='pointerup'){dock()}else floatPos={left:c.style.left,top:c.style.top}};
+ h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+ h.addEventListener('dblclick',e=>{if(docked||e.target.closest('button'))return;c.style.left=c.style.top=c.style.right='';floatPos=null});
+})();
+
+function dock(){docked=true;const c=$('cvChat');c.style.left=c.style.top=c.style.right='';$('cvChat').classList.add('docked');$('dock').appendChild($('cvChat'));$('dockB').title='Pop out';$('dockIc').setAttribute('href','#icFloat')}
+function undock(){docked=false;$('cvChat').classList.remove('docked');if(floatPos){$('cvChat').style.left=floatPos.left;$('cvChat').style.top=floatPos.top;$('cvChat').style.right='auto'}$('main').appendChild($('cvChat'));$('dockB').title='Dock to right';$('dockIc').setAttribute('href','#icDock')}
+function newChat(){stop(true);$('msgs').innerHTML='';$('cT').value='';if(docked)undock();$('cvChat').classList.remove('open');openBar()}
+function msg(cls,h){const d=document.createElement('div');d.className=cls;d.innerHTML=h;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
+const CANVAS_LIMIT=10;
+function showErr(src){const e=$(src=='p'?'pErr':'cErr');
+ e.innerHTML=`<svg class="ic" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.3" cy="5.6" r="1.05" fill="currentColor"/><path d="M7.9 8.2h1.5l-.5 4.4h1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tx"><b>Canvas limit reached.</b> You’ve used all ${CANVAS_LIMIT} of ${CANVAS_LIMIT} custom canvas pages on your plan. Delete a page you no longer use to create a new one.<div class="acts"><button onclick="toast('Opening Canvas pages…')">Manage canvas pages</button></div></div><button class="x" title="Dismiss" onclick="hideErr('${src}')"><svg width="12" height="12"><use href="#icX"/></svg></button>`;
+ e.classList.add('on')}
+function hideErr(src){$(src=='p'?'pErr':'cErr').classList.remove('on')}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function submit(src){const t=src=='p'?$('pT'):$('cT');const v=t.value.trim();if(!v||busy)return;
+ if($('limit').checked){showErr(src);return}
+ hideErr('p');hideErr('c');
+ const fl=$(src=='p'?'pF':'cF');const files=[...fl.querySelectorAll('.file')].map(f=>f.textContent.replace('✕','')).join(', ');fl.innerHTML='';t.value='';
+ if(src=='p'){closeBar();sync();openChat()}else{const l=v.toLowerCase();style=/dark/.test(l)?'dark':/paper|minimal/.test(l)?'paper':/pipeline|stage/.test(l)?'pipe':style}
+ last=v;msg('mU','<div>'+esc(v)+(files?'\n\n📎 '+esc(files):'')+'</div>');run()}
+function run(){busy=true;$('cAct').innerHTML='<button class="stopB" title="Stop" onclick="stop()"><svg width="10" height="10"><rect width="10" height="10" rx="1.5" fill="#fff"/></svg></button>';
+ const st=msg('mStep','<i></i><span>Reading your request</span>');let a;const S=t=>{st.querySelector('span').textContent=t;$('msgs').appendChild(st);$('msgs').scrollTop=1e6};
+ [[1600,()=>{a=msg('mA','<div>The page will bring the contact’s identity, reach details, and active work into a clearer daily workspace.</div>');S('Planning the page')}],
+  [4200,()=>{a.firstChild.textContent+='\n\nThe contact workspace will foreground identity, reach details, and the work currently in motion.'}],
+  [6000,()=>{a.firstChild.textContent+=style=='kpi'?'\n\nThe KPI strip uses open deal value, open activities, notes and days since last touch. Every field group and related list will share the same bordered card surface.':'\n\nEvery field group and related list will share the same card surface.';S('Designing the page, part 1')}],
+  [7600,()=>S('Designing the page, part 2')],[9200,()=>S('Designing the page, part 3')],[10600,()=>{st.remove();done()}]
+ ].forEach(([t,f])=>timers.push(setTimeout(f,t)))}
+function idle(){busy=false;$('cAct').innerHTML='<button class="send lg on" onclick="submit(\'c\')"><svg width="18" height="18"><use href="#icUp"/></svg></button>'}
+function stop(silent){if(!busy)return;timers.forEach(clearTimeout);timers=[];document.querySelectorAll('#msgs .mStep').forEach(s=>s.remove());if(!silent)msg('mA','<div>Stopped. Tell me what to change and I’ll start again.</div>');idle()}
+function done(){idle();
+ if($('fail').checked){msg('mA','<div>The design could not be saved - Problem occurred internally.</div>');msg('mRes','<span class="badge">Could not generate</span><p>The design could not be generated.</p><button class="bS" onclick="retry(this)">Retry</button>');return}
+ n++;const name={kpi:'Contact KPI workspace',dark:'Dark contact workspace',paper:'Contact paper overview',pipe:'Contact pipeline view'}[style]+(n>1?' '+n:'');
+ views.splice(1,0,name);setView(name);
+ msg('mA','<div>Done — the page is saved as a new record detail page view and applied to this record.</div>');
+ msg('mRes',`<span class="badge ok">Applied · ${esc(name)}</span><div class="thumb">${mini(style)}</div><p>Keep refining here, or open it in the Canvas builder.</p><div style="display:flex;gap:8px"><button class="bS" onclick="toast('Opening in Canvas builder…')">Open in builder</button><button class="bS" onclick="setView('Standard View')">Revert to Standard View</button></div>`)}
+function mini(s){const bg=s=='dark'?'rgb(30,39,64)':s=='paper'?'#fff':'linear-gradient(110deg,rgb(18,77,195),rgb(87,103,246),rgb(161,29,255))';return `<div style="height:28px;background:${bg};border-bottom:1px solid var(--line)"></div><div style="display:flex;gap:5px;padding:6px">${'<div style="flex:1;height:16px;border-radius:3px;background:rgb(238,241,249)"></div>'.repeat(4)}</div><div style="display:flex;gap:5px;padding:0 6px"><div style="width:30%;height:34px;border-radius:3px;background:rgb(238,241,249)"></div><div style="flex:1;height:34px;border-radius:3px;background:rgb(238,241,249)"></div></div>`}
+function retry(b){b.closest('.mRes').remove();msg('mU','<div>'+esc(last)+'</div>');run()}
+function renderViews(){const q=($('vQ').value||'').toLowerCase();$('vList').innerHTML=views.filter(v=>v.toLowerCase().includes(q)).map(v=>`<div class="dI ${v==cur?'sel':''}" title="${esc(v)}" onclick="setView(this.title)">${esc(v)}</div>`).join('')||'<div class="dI" style="color:var(--mut);cursor:default">No results</div>'}
+function setView(v){cur=v;$('vLbl').textContent=v;closeDd();const std=v=='Standard View';$('std').style.display=std?'':'none';$('gen').classList.toggle('on',!std);
+ $('dv').classList.remove('themeDark','themePaper');if(!std){const s=/dark|terminal|ocean/i.test(v)?'dark':/paper|classic|warm|dossier/i.test(v)?'paper':/pipeline/i.test(v)?'pipe':'kpi';if(s=='dark')$('dv').classList.add('themeDark');if(s=='paper')$('dv').classList.add('themePaper');$('gen').innerHTML=gen(s)}$('scroll').scrollTop=0}
+function gen(s){
+ const kp=`<div class="kpis"><div class="kpi"><small>Open deal value</small><div>$45,000.00</div></div><div class="kpi acc"><small>Open activities</small><div>2</div></div><div class="kpi"><small>Notes</small><div>2</div></div><div class="kpi"><small>Last touch</small><div>11 days</div></div></div>`;
+ const pp=`<div class="card"><div class="cardH"><span class="t">King Renewal · Stage</span><span class="r" style="color:var(--mut)">Closing 18 Jan 2027 · <b style="font-family:var(--fm);font-weight:400;color:inherit">$45,000.00</b></span></div><div class="pipe"><div class="dn">Qualification</div><div class="dn">Needs Analysis</div><div class="on">Proposal/Price Quote</div><div>Negotiation/Review</div><div>Closed Won</div></div></div>`;
+ return `<div class="band"><span style="opacity:.85"><svg width="17" height="14" viewBox="0 0 17 14"><path d="M7 1L1 7l6 6M1 7h15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="av">K</div><div style="flex:1"><div class="nm">Kris Marrier (Sample)</div><div class="sb">Quality Engineer · King (Sample)</div></div><button class="bS">Send Email</button><button class="bS">Edit</button><button class="bS">•••</button></div>
+ ${s=='kpi'||s=='dark'?kp:s=='pipe'?pp:''}
+ <div class="cols"><div>
+  <div class="card"><div class="cardH"><span class="t">Reach</span></div><div class="fl"><div class="f"><span class="l">Email</span><span class="v"><a href="#">krismarrier@noemail.invalid</a></span></div><div class="f"><span class="l">Phone</span><span class="v">555-555-5555</span></div><div class="f"><span class="l">Mobile</span><span class="v">555-555-5555</span></div><div class="f"><span class="l">City</span><span class="v">Baltimore, MD</span></div></div></div>
+  <div class="card"><div class="cardH"><span class="t">Ownership</span></div><div class="fl"><div class="f"><span class="l">Owner</span><span class="v">Ashok</span></div><div class="f"><span class="l">Lead Source</span><span class="v">Trade Show</span></div><div class="f"><span class="l">Department</span><span class="v">Engineering</span></div></div></div></div>
+ <div><div class="card"><div class="tabsBar" style="height:56px;box-shadow:none;background:transparent"><div class="tHead"><button class="tab on">Overview</button><button class="tab">Activities</button><button class="tab">All fields</button></div></div>
+  <div class="cardH" style="border-top:1px solid rgb(214,214,227)"><span class="t">Deals</span></div><div class="lr"><span class="ic">$</span>King Renewal<span class="r">$45,000.00</span></div>
+  <div class="cardH"><span class="t">Open Activities</span></div><div class="lr"><span class="ic">✓</span>Call to confirm pricing<span class="r m">Tomorrow</span></div><div class="lr"><span class="ic">◷</span>Demo with ops team<span class="r m">Fri, 18 Dec</span></div>
+  <div class="cardH"><span class="t">Reporting Contacts</span></div><div class="lr" style="border:0"><span class="ic">JS</span>Jane Smith<span class="r m">Manager</span></div></div></div></div>`}
+/* Select Canvas */
+let sel=null;
+function openGal(){$('gal').classList.add('open');renderTpl(0)}
+function closeGal(){$('gal').classList.remove('open');$('pv').className='pvEmpty';$('pv').innerHTML=$('pv').dataset.e||$('pv').innerHTML;$('scF').style.visibility='hidden';$('pvT').innerHTML='&nbsp;'}
+function filt(el,o){document.querySelectorAll('.seg2 span').forEach(s=>s.classList.remove('on'));el.classList.add('on');renderTpl(o)}
+function renderTpl(o){$('tList').innerHTML=TPL.map((t,i)=>o&&!t.o?'':`<div class="tp" onclick="pickTpl(${i},this)"><div class="h" style="background:${t.h}"></div><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln" style="width:45%"></div><div class="ln" style="width:75%"></div><span class="nm">${t.n}</span></div>`).join('')}
+function pickTpl(i,el){if(!$('pv').dataset.e)$('pv').dataset.e=$('pv').innerHTML;sel=TPL[i];document.querySelectorAll('.tp').forEach(t=>t.classList.remove('sel'));el.classList.add('sel');$('pv').className='pvEmpty';$('pv').innerHTML='<div class="spin">Canvas</div>';
+ setTimeout(()=>{$('pvT').textContent='Preview';$('pv').className='pvWrap';$('pv').innerHTML='<div class="'+(sel.s=='dark'?'themeDark':sel.s=='paper'?'themePaper':'')+'"><div class="scroll" style="background:var(--work)">'+gen(sel.s)+'</div></div>';$('scF').style.visibility='visible'},900)}
+function applyTpl(){if(!views.includes(sel.n))views.splice(1,0,sel.n);closeGal();setView(sel.n);toast(sel.n+' saved and applied')}
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>$('toast').style.display='none',1800)}
+renderModels();renderChips();renderViews();
+</script>
+</body>
+</html>
