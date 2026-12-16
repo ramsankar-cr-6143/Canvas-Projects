@@ -295,9 +295,10 @@ svg{flex-shrink:0}
 .mockCtls{position:fixed;left:440px;top:13px;z-index:300;display:flex;gap:8px}
 .mockCtl{background:#fff;border:1px dashed rgb(163,172,255);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--mut)}
 /* inline banner (input bar + chat) - matches CRM informational banner */
-.cvErr{display:none;align-items:center;gap:16px;min-height:52px;padding:12px 14px 12px 16px;background:rgb(255,254,234);border:1px solid rgb(232,229,197);border-radius:6px;font-size:14px;line-height:20px;color:rgb(68,71,82);animation:errIn .18s ease-out}
-.cvErr.on{display:flex}
-.cvBarBox .cvErr{margin:8px 8px 0}
+.cvErrs{display:flex;flex-direction:column;gap:8px}
+.cvErrs:empty{display:none}
+.cvBarBox .cvErrs{margin:8px 8px 0}
+.cvErr{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 14px 12px 16px;background:rgb(255,254,234);border:1px solid rgb(232,229,197);border-radius:6px;font-size:14px;line-height:20px;color:rgb(68,71,82);animation:errIn .18s ease-out}
 .cvErr .ic{color:rgb(92,98,122);flex:0 0 auto;align-self:flex-start;margin-top:2px}
 .cvErr .tx{flex:1;min-width:0}
 .cvErr b{font-family:var(--fm);font-weight:500}
@@ -306,6 +307,10 @@ svg{flex-shrink:0}
 .cvErr .acts button:hover{text-decoration:underline}
 .cvErr .x{width:24px;height:24px;display:grid;place-items:center;border-radius:4px;color:rgb(60,64,80);flex:0 0 auto;align-self:flex-start}
 .cvErr .x:hover{background:rgba(60,64,80,.07)}
+/* "page too large" card - CRM error banner colours, text only */
+.cvErr[data-err="size"]{background:rgb(253,246,247);border-color:rgb(240,164,160);color:rgb(49,51,66)}
+.cvErr[data-err="size"] .ic{color:rgb(233,83,76);margin-top:1px}
+.cvErr[data-err="size"] .x:hover{background:rgba(220,60,60,.08)}
 @keyframes errIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 </style>
 </head>
@@ -422,7 +427,7 @@ svg{flex-shrink:0}
 
   <!-- ===== Canvas AI prompt bar ===== -->
   <div class="cvBar" id="cvBar">
-   <div class="cvBarBox"><div class="cvErr" id="pErr" role="alert"></div><div class="cvBarIn">
+   <div class="cvBarBox"><div class="cvErrs" id="pErr"></div><div class="cvBarIn">
     <button class="grip"><svg width="10" height="16"><use href="#icGrip"/></svg></button>
     <svg width="17" height="16"><use href="#cvMark"/></svg>
     <div class="cvField">
@@ -449,7 +454,7 @@ svg{flex-shrink:0}
     <button class="hBtn min" title="Minimize" onclick="minimize()"><svg width="15" height="15"><use href="#icMin"/></svg></button></div>
    <div class="cMsgs" id="msgs"></div>
    <div class="cIn">
-    <div class="cvErr" id="cErr" role="alert"></div>
+    <div class="cvErrs" id="cErr"></div>
     <textarea id="cT" placeholder="Describe the page — e.g. colorful cards, one per field group" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submit('c')}"></textarea>
     <div class="files" id="cF"></div>
     <div class="cRow">
@@ -481,7 +486,7 @@ svg{flex-shrink:0}
 </div>
 
 <div class="toast" id="toast"></div>
-<div class="mockCtls"><label class="mockCtl"><input type="checkbox" id="fail"> Simulate “Could not generate”</label><label class="mockCtl"><input type="checkbox" id="limit"> Simulate “Canvas limit reached”</label></div>
+<div class="mockCtls"><label class="mockCtl"><input type="checkbox" id="fail"> Simulate “Could not generate”</label><label class="mockCtl"><input type="checkbox" id="limit"> Simulate “Canvas limit reached”</label><label class="mockCtl"><input type="checkbox" id="large"> Simulate “Page too large”</label></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -508,7 +513,7 @@ document.addEventListener('mousedown',e=>{if(!e.target.closest('.dd')&&!e.target
 function renderChips(){$('chips').innerHTML=Object.keys(PROMPTS).map(k=>`<button class="chip" onclick="chip('${k}')">${k}</button>`).join('')}
 function chip(k){const t=$('pT');t.value=PROMPTS[k];style={'Dark workspace':'dark','Minimal paper':'paper','Pipeline view':'pipe'}[k]||'kpi';t.focus();sync()}
 function sync(){const t=$('pT');t.style.height='36px';t.style.height=Math.min(t.scrollHeight,126)+'px';$('pS').classList.toggle('on',!!t.value.trim())}
-function attach(id){const f=['reference-layout.png','brand-guide.pdf','screenshot.png'][Math.floor(Math.random()*3)];$(id).insertAdjacentHTML('beforeend',`<span class="file"><svg width="12" height="12"><use href="#icClip"/></svg>${f}<b onclick="this.parentNode.remove()">✕</b></span>`)}
+function attach(id){const src=id=='pF'?'p':'c';if($('large').checked){showErr(src,'size');return}hideErr(src,'size');const f=['reference-layout.png','brand-guide.pdf','screenshot.png'][Math.floor(Math.random()*3)];$(id).insertAdjacentHTML('beforeend',`<span class="file"><svg width="12" height="12"><use href="#icClip"/></svg>${f}<b onclick="this.parentNode.remove()">✕</b></span>`)}
 function openBar(){if($('cvChat').classList.contains('open'))return;if($('cvPill').classList.contains('open')){restore();return}$('cvBar').classList.add('open');$('toTop').style.display='none';$('pT').focus()}
 function closeBar(){$('cvBar').classList.remove('open');$('toTop').style.display=''}
 function openChat(){$('cvChat').classList.add('open');$('cvPill').classList.remove('open');$('toTop').style.display='none'}
@@ -543,10 +548,17 @@ function undock(){docked=false;$('cvChat').classList.remove('docked');if(floatPo
 function newChat(){stop(true);$('msgs').innerHTML='';$('cT').value='';if(docked)undock();$('cvChat').classList.remove('open');openBar()}
 function msg(cls,h){const d=document.createElement('div');d.className=cls;d.innerHTML=h;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
 const CANVAS_LIMIT=10;
-function showErr(src){const e=$(src=='p'?'pErr':'cErr');
- e.innerHTML=`<svg class="ic" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.3" cy="5.6" r="1.05" fill="currentColor"/><path d="M7.9 8.2h1.5l-.5 4.4h1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tx"><b>Canvas limit reached.</b> You’ve used all ${CANVAS_LIMIT} of ${CANVAS_LIMIT} custom canvas pages on your plan. Delete a page you no longer use to create a new one.<div class="acts"><button onclick="toast('Opening Canvas pages…')">Manage canvas pages</button></div></div><button class="x" title="Dismiss" onclick="hideErr('${src}')"><svg width="12" height="12"><use href="#icX"/></svg></button>`;
- e.classList.add('on')}
-function hideErr(src){$(src=='p'?'pErr':'cErr').classList.remove('on')}
+const ERR_ICON='<svg class="ic" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.3" cy="5.6" r="1.05" fill="currentColor"/><path d="M7.9 8.2h1.5l-.5 4.4h1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const WARN_ICON='<svg class="ic" width="18" height="18" viewBox="0 0 18 18"><path d="M7.27 2.5a2 2 0 0 1 3.46 0l6.02 10.5A2 2 0 0 1 15.02 16H2.98a2 2 0 0 1-1.73-3L7.27 2.5z" fill="currentColor"/><path d="M9 6.4v4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="12.9" r="1" fill="#fff"/></svg>';
+const ERRS={ /* order here = stacking order (limit card first, size card below) */
+ limit:()=>`<b>Canvas limit reached.</b> You’ve used all ${CANVAS_LIMIT} of ${CANVAS_LIMIT} custom canvas pages on your plan. Delete a page you no longer use to create a new one.<div class="acts"><button onclick="toast('Opening Canvas pages…')">Manage canvas pages</button></div>`,
+ size:()=>`<b>Page too large to send.</b> Remove styles or sections you don’t need, then attach it again.`
+};
+function showErr(src,type='limit'){const box=$(src=='p'?'pErr':'cErr');let card=box.querySelector(`[data-err="${type}"]`);
+ if(!card){card=document.createElement('div');card.className='cvErr';card.dataset.err=type;card.setAttribute('role','alert');
+  const order=Object.keys(ERRS),next=[...box.children].find(c=>order.indexOf(c.dataset.err)>order.indexOf(type));box.insertBefore(card,next||null)}
+ card.innerHTML=`${type=='size'?WARN_ICON:ERR_ICON}<div class="tx">${ERRS[type]()}</div><button class="x" title="Dismiss" onclick="hideErr('${src}','${type}')"><svg width="12" height="12"><use href="#icX"/></svg></button>`}
+function hideErr(src,type){const box=$(src=='p'?'pErr':'cErr');(type?box.querySelectorAll(`[data-err="${type}"]`):[...box.children]).forEach(c=>c.remove())}
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function submit(src){const t=src=='p'?$('pT'):$('cT');const v=t.value.trim();if(!v||busy)return;
  if($('limit').checked){showErr(src);return}
