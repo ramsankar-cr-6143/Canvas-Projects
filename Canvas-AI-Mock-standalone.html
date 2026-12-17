@@ -235,7 +235,7 @@ svg{flex-shrink:0}
 .mSel:hover,.mSel.open{background:rgb(244,242,250);border-color:rgb(213,210,236);color:var(--txt)}
 .mSel:active{background:rgb(236,233,248)}
 .mSel:focus-visible{outline:2px solid rgba(84,100,242,.35);outline-offset:1px}
-.mBox{bottom:38px;right:0;width:300px;font-size:13px}
+.mBox{position:fixed;width:300px;font-size:13px}
 .mBox .dI{padding:8px 25px 8px 28px;border-radius:10px;font-size:14px}
 .mBox .dI.def{padding-left:25px}
 .mBox .dI.sel:before{left:11px}
@@ -604,12 +604,17 @@ function renderModels(){const typ=(MODELS.find(m=>m[0]==model)||[])[1];
  document.querySelectorAll('.mIco').forEach(i=>{i.innerHTML=ico(typ);i.style.display=typ?'':'none'})}
 function pick(v){model=v;renderModels();closeDd()}
 /* view menu opens upward from the footer; fixed positioning keeps the footer's overflow:hidden from clipping it */
+/* agent menu: moved to <body> while open and pinned above its button, so the chat panel / input bar can't clip it */
+let mBoxBtn=null;
+function placeMBox(b,btn){if(btn)mBoxBtn=btn;if(!mBoxBtn)return;if(b.parentNode!==document.body)document.body.appendChild(b);
+ const r=mBoxBtn.getBoundingClientRect(),w=300;b.style.bottom=(innerHeight-r.top+6)+'px';b.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+'px'}
+window.addEventListener('resize',()=>{const b=document.querySelector('.mBox.open');if(b)placeMBox(b)});
 function placeVBox(){const r=$('vSel').getBoundingClientRect(),b=$('vBox'),w=338;
  b.style.bottom=(innerHeight-r.top+6)+'px';b.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+'px'}
 window.addEventListener('resize',()=>{if($('vBox').classList.contains('open'))placeVBox()});
-function tog(id,btn){if(id=='vBox')hideViewTip();const b=$(id),o=b.classList.contains('open');closeDd();if(!o){b.classList.add('open');if(btn)btn.classList.add('open');if(id=='vBox'){placeVBox();$('vQ').value='';renderViews();setTimeout(()=>$('vQ').focus(),0)}}}
+function tog(id,btn){if(id=='vBox')hideViewTip();const b=$(id),o=b.classList.contains('open');closeDd();if(!o){b.classList.add('open');if(btn)btn.classList.add('open');if(b.classList.contains('mBox'))placeMBox(b,btn);if(id=='vBox'){placeVBox();$('vQ').value='';renderViews();setTimeout(()=>$('vQ').focus(),0)}}}
 function closeDd(){document.querySelectorAll('.dBox').forEach(b=>b.classList.remove('open'));document.querySelectorAll('.mSel').forEach(b=>b.classList.remove('open'))}
-document.addEventListener('mousedown',e=>{if(!e.target.closest('.dd')&&!e.target.closest('.split'))closeDd()});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('.dd')&&!e.target.closest('.split')&&!e.target.closest('.dBox'))closeDd()});
 function renderChips(){$('chips').innerHTML=Object.keys(PROMPTS).map(k=>`<button class="chip" onclick="chip('${k}')">${k}</button>`).join('')}
 function chip(k){const t=$('pT');t.value=PROMPTS[k];style={'Dark workspace':'dark','Minimal paper':'paper','Pipeline view':'pipe'}[k]||'kpi';t.focus();sync()}
 function sync(){const t=$('pT');t.style.height='36px';t.style.height=Math.min(t.scrollHeight,126)+'px';$('pS').classList.toggle('on',!!t.value.trim())}
