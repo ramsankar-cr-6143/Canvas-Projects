@@ -33,40 +33,67 @@ svg{flex-shrink:0}
 
 /* ---------- layout ---------- */
 .app{display:flex;height:calc(100vh - 28px)}
-.side{width:320px;flex-shrink:0;background:var(--side);color:var(--sideTxt);display:flex;flex-direction:column;overflow:hidden}
-.sTop{display:flex;align-items:center;height:52px;padding:0 10px}
-.logo{width:30px;height:30px;border-radius:6px;background:var(--pri);display:grid;place-items:center;margin:0 8px 0 5px}
-.appName{flex:1;font-family:var(--fm);font-size:15px}
-.sIco{width:30px;height:30px;border-radius:6px;display:grid;place-items:center}
-.sIco:hover{background:var(--sideAct)}
-.nav{padding:0 10px}
-.nI{display:flex;align-items:center;gap:12px;height:30px;padding:0 10px;margin-bottom:6px;border-radius:6px;cursor:pointer}
-.nI:hover{background:var(--sideAct)}
-.nI .chev{margin-left:auto}
-.sSec{border-top:1px solid var(--sideLine);margin-top:6px;padding:8px 10px 0;flex:1;overflow:auto}
-.ts{display:flex;align-items:center;gap:6px;height:36px;padding:0 3px}
-.ts b{width:24px;height:24px;border-radius:4px;background:rgb(182,22,35);color:#fff;font-family:var(--fs);font-size:11px;display:grid;place-items:center;font-weight:400}
-.ts span{font-family:var(--fm);font-size:15px}
-.ts .dots{margin-left:auto}
-.sSearch{display:flex;align-items:center;gap:8px;height:30px;margin:8px 0;padding:0 10px;border:1px solid var(--sideLine);border-radius:6px;color:rgba(255,255,255,.4)}
-.grp{display:flex;align-items:center;gap:12px;height:30px;padding:0 11px;cursor:pointer;font-family:var(--fm)}
-.grp .chev{margin-left:auto}
-.sub{display:flex;align-items:center;gap:14px;height:30px;padding:0 6px 0 38px;margin-bottom:2px;border-radius:6px;cursor:pointer;line-height:24px}
-.sub:hover{background:var(--sideAct)}
-.sub.on{background:var(--sideAct);color:#fff;font-family:var(--fm)}
-.lone{display:flex;align-items:center;gap:12px;height:32px;padding:0 11px 0 38px;cursor:pointer}
+/* ===== Side menu (CRM Design System: SideMenu, dark theme, 240px) ===== */
+.side{--sm-bg:#223458;--sm-text:#C2CBDE;--sm-text-on:#FFFFFF;--sm-hover:#31446F;--sm-toggle-hover:#374D7F;--sm-divider:#505D81;--sm-module-icon:#7D8AA7;--sm-more-tile:#1B2A4A;--sm-primary:#5464F2;--sm-placeholder:#8C91AB;
+ width:240px;flex-shrink:0;background:var(--sm-bg);color:var(--sm-text);display:flex;flex-direction:column;gap:8px;overflow-y:auto;overflow-x:hidden;font-size:14px}
+.smHead{display:flex;align-items:center;gap:5px;padding:7px 10px 7px 8px}
+.smApp{display:flex;align-items:center;gap:8px;min-width:0;padding:2px 4px;border-radius:6px}
+.smApp:hover{background:var(--sm-hover)}
+.smApp .nm{font-family:var(--fm);font-size:15px;color:var(--sm-text-on);white-space:nowrap}
+.smCaret{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;opacity:.7;color:var(--sm-text)}
+.smTog{margin-left:auto;width:28px;height:28px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:var(--sm-text)}
+.smTog:hover{background:var(--sm-toggle-hover)}
+.smSec{display:flex;flex-direction:column;gap:2px;padding:0 10px 10px}
+.smSec.div{gap:6px;padding:0 10px 12px;border-bottom:1px solid var(--sm-divider)}
+.smI{width:100%;height:30px;display:flex;align-items:center;gap:12px;padding:3px 3px 3px 6px;border-radius:6px;color:var(--sm-text);text-align:left;cursor:pointer}
+.smI.sub{padding-left:36px}
+.smI .ic{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--sm-module-icon)}
+.smI .lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smI:hover,.smI.on{background:var(--sm-hover);color:var(--sm-text-on)}
+.smI:hover .ic,.smI.on .ic{color:var(--sm-text-on)}
+.smI.on{font-family:var(--fm)}
+.smI .more{display:none;width:24px;height:24px;border-radius:6px;align-items:center;justify-content:center;flex-shrink:0}
+.smI.hasMore:hover .more{display:inline-flex}
+.smI .more:hover{background:var(--sm-more-tile)}
+.smTs{display:flex;align-items:center;gap:10px;padding:2px 10px}
+.smTs .nmBtn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:3px;border-radius:6px}
+.smTs .nmBtn:hover{background:var(--sm-hover)}
+.smTs .sq{width:24px;height:24px;border-radius:5px;background:#1FA463;color:#fff;font-family:var(--fb);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.smTs .tn{flex:1;min-width:0;text-align:left;font-family:var(--fm);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smTs .dots{width:30px;height:30px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;opacity:.55}
+.smTs:hover .dots{opacity:1}.smTs .dots:hover{background:var(--sm-hover)}
+.smSearch{padding:0 10px}
+.smSearch label{display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);transition:border-color .12s,box-shadow .12s}
+.smSearch label:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07)}
+.smSearch label:focus-within{border-color:var(--sm-primary);box-shadow:0 0 0 2px rgba(84,100,242,.18)}
+.smSearch svg{color:var(--sm-placeholder);flex-shrink:0}
+.smSearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--sm-placeholder)}
+.smSearch input::placeholder{color:var(--sm-placeholder)}
+.smF>.smI{font-family:var(--fm)}
+.smF>.smI .ic{color:var(--sm-primary)}
+.smF>.smI:hover .ic{color:var(--sm-primary)}
+.smF .chev{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.smF:not(.open) .chev{transform:rotate(-90deg)}
+.smF .kids{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.smF:not(.open) .kids{display:none}
 
 .main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
-.top{height:50px;flex-shrink:0;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);background:#fff}
-.top h1{margin:0 10px 0 0;font-family:var(--fm);font-size:18px;font-weight:400;flex:1}
-.tSearch{width:235px;height:32px;border-radius:6px;background:rgb(238,241,249);display:flex;align-items:center;gap:6px;padding:0 12px;font-size:13px;color:var(--lite)}
-.tPlus{width:28px;height:28px;margin-left:12px;border:1px solid var(--pri);border-radius:6px;background:rgb(240,241,255);display:grid;place-items:center;color:var(--pri)}
-.tIcons{display:flex;gap:16px;margin-left:16px;align-items:center;color:var(--mut)}
-.tAv{width:28px;height:28px;border-radius:50%;background:#d9dce8;position:relative}
-.tAv:after{content:"!";position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:rgb(56,190,53);border:2px solid #fff;color:#fff;font-size:10px;display:grid;place-items:center}
+/* ===== Global topbar (CRM Design System: Topbar, 50px) ===== */
+.top{height:50px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #EDF0F4;background:#fff}
+.top h1{flex:1;min-width:0;margin:0;font-family:var(--fs);font-size:16px;font-weight:600;color:#313949;white-space:nowrap}
+.tbR{display:flex;align-items:center;gap:12px}
+.tSearch{width:237px;height:30px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:6px;border:1px solid transparent;background:#F4F7FF;font-size:13px;color:#8C91AB;cursor:text;transition:border-color .12s}
+.tSearch:hover{border-color:#797883}
+.tAdd{width:28px;height:28px;display:inline-flex}
+.tGrp{display:flex;align-items:center;gap:2px}
+.tIco{position:relative;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+.tIco:hover,.tApps:hover{background:#EEF1F9}
+.tBadge{position:absolute;top:2px;right:2px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#FF5D5A;color:#fff;font-family:var(--fb);font-size:9px;display:inline-flex;align-items:center;justify-content:center}
+.tAv{width:34px;height:34px;border-radius:50%;background:#5464F2;color:#fff;font-family:var(--fs);font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.tApps{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
 
 .row{flex:1;display:flex;min-height:0}
-.page{flex:1;display:flex;flex-direction:column;min-width:0}
+.page{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
 .rHead{height:73px;flex-shrink:0;display:flex;align-items:center;padding:12px;border-bottom:1px solid var(--line);gap:12px;background:#fff}
 .back{width:30px;height:30px;display:grid;place-items:center;color:var(--mut);margin-left:8px}
 .rAv{width:48px;height:48px;border-radius:8px;background:rgb(232,234,244);color:var(--mut);font-size:20px;display:grid;place-items:center}
@@ -121,12 +148,22 @@ svg{flex-shrink:0}
 .cvBtn:hover{border-color:rgb(180,186,214)}
 .toTop{position:absolute;right:28px;bottom:76px;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid rgb(197,196,211);display:grid;place-items:center;color:var(--mut)}
 
-.sBar{height:28px;display:flex;align-items:stretch;background:#fff;box-shadow:rgba(0,0,0,.2) 0 0 6px;font-size:12px;position:relative;z-index:5}
-.sBar .l{display:flex;width:290px}
-.sBar .l div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-family:var(--fb);color:rgb(98,114,130);gap:1px}
-.sBar .r{margin-left:auto;display:flex}
-.sBar .r div{width:49px;display:grid;place-items:center;border-top:1px solid rgb(197,196,211);border-left:1px solid rgb(197,196,211);margin-top:-1px;color:var(--mut)}
-.sBar .help{width:60px!important;background:linear-gradient(107.59deg,rgb(171,117,229) 14.97%,rgb(120,117,230) 62.04%);color:#fff;font-family:var(--fm);font-size:11px;display:flex!important;gap:3px;align-items:center;justify-content:center}
+/* ===== WMS bottom bar (CRM Design System: WMSBar, 28px, full width) ===== */
+.sBar{height:28px;display:flex;align-items:stretch;background:#fff;border-top:1px solid #EDF0F4;position:relative;z-index:5;color:#434D5E}
+.wTab{position:relative;display:inline-flex;align-items:center;gap:5px;height:100%;padding:0 10px;font-size:10px;color:#434D5E}
+.wTab:hover{background:#F4F7FF}
+.wTab.on{background:#EEF1FF;color:#5464F2;font-family:var(--fs);font-weight:600}
+.wTab .ic{position:relative;display:inline-flex;width:15px;height:15px}
+.wDot{position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:50%;background:#FF5D5A}
+.wDiv{width:1px;height:16px;align-self:center;background:#EDF0F4;flex-shrink:0}
+.wChat{flex:1;min-width:0;display:flex;align-items:center;padding:0 14px}
+.wChat input{width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:12px;color:#434D5E}
+.wChat input::placeholder{color:#8B9BB8}
+.wAct{display:flex;align-items:stretch;margin-left:auto}
+.wBtn{position:relative;width:34px;height:100%;display:inline-flex;align-items:center;justify-content:center;color:#616E88}
+.wBtn:hover{background:#F4F7FF}
+.wBtn.on{background:#EEF1FF;color:#5464F2}
+.wBtn .od{position:absolute;top:4px;right:6px;width:5px;height:5px;border-radius:50%;background:#F18E0A}
 
 /* ---------- dropdowns (lyte-drop-box) ---------- */
 .dd{position:relative}
@@ -142,13 +179,37 @@ svg{flex-shrink:0}
 .dI.sel{background:rgb(240,244,252);font-family:var(--fs)}
 .dI.sel:before{content:"";position:absolute;left:9px;top:12px;width:8px;height:4px;border-left:1.6px solid var(--txt);border-bottom:1.6px solid var(--txt);transform:rotate(-45deg)}
 .dI.cta{color:var(--pri)}
+.dI.canDel{padding-right:40px}
+/* first-time coachmark above the view switcher - light, frosted Canvas AI style */
+.vTip{position:fixed;z-index:400;width:300px;padding:16px 16px 14px;border-radius:16px;font-size:13px;line-height:19px;color:rgb(88,94,118);display:none;animation:tipIn .25s ease-out;
+ background:radial-gradient(120% 80% at 0% 0%,rgba(214,196,250,.45),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(250,206,232,.45),transparent 60%),radial-gradient(70% 60% at 100% 0%,rgba(206,224,252,.4),transparent 60%),#fff;
+ border:1px solid #fff;box-shadow:rgba(150,130,210,.28) 0 0 0 .5px,rgba(98,64,180,.16) 0 16px 40px,rgba(16,27,59,.06) 0 2px 6px}
+.vTip.on{display:block}
+.vTip:after{content:"";position:absolute;bottom:-7px;right:var(--arr,40px);width:12px;height:12px;background:rgb(253,246,251);border-right:1px solid #fff;border-bottom:1px solid #fff;box-shadow:rgba(150,130,210,.28) .5px .5px 0 0;transform:rotate(45deg);border-radius:0 0 3px 0}
+.vTip .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--fs);font-weight:600;font-size:15px;line-height:20px;color:rgb(22,22,40)}
+.vTip .hd svg{flex:0 0 auto}
+.vTip b{font-family:var(--fm);font-weight:500;color:rgb(22,22,40)}
+.vTip .ft{display:flex;justify-content:flex-end;margin-top:12px}
+.vTip .ok{height:30px;padding:0 14px;border-radius:8px;font-family:var(--fm);font-size:13px;color:rgb(98,44,200);border:1px solid transparent;
+ background:linear-gradient(rgb(247,241,254),rgb(247,241,254)) padding-box,linear-gradient(90deg,rgb(222,120,220),rgb(150,90,236)) border-box;transition:filter .12s}
+.vTip .ok:hover{filter:brightness(.97)}
+.vSel.tipRing{border-color:rgb(172,158,236);animation:tipRing 1.8s ease-in-out infinite}
+@keyframes tipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tipRing{0%,100%{box-shadow:0 0 0 3px rgba(150,110,236,.22)}50%{box-shadow:0 0 0 6px rgba(150,110,236,.1)}}
+@media (prefers-reduced-motion:reduce){.vTip,.vSel.tipRing{animation:none}}
+
+.dDel{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;border-radius:6px;color:var(--mut);opacity:0;transition:opacity .12s,background .12s,color .12s}
+.dI:hover .dDel,.dDel:focus-visible{opacity:1}
+.dDel:hover{background:rgb(253,232,232);color:rgb(220,53,53)}
 
 /* ---------- Canvas AI (exact computed styles) ---------- */
 /* prompt bar */
 .cvBar{position:absolute;left:50%;transform:translateX(-50%);bottom:68px;width:640px;display:none;flex-direction:column;align-items:center;gap:16px;z-index:101}
 .cvBar.open{display:flex}
-.cvBarBox{position:relative;width:100%;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.55);border-radius:12px;box-shadow:rgba(16,27,59,.18) 0 10px 34px,rgba(255,255,255,.6) 0 1px 0 inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.cvBarBox:before{content:"";position:absolute;inset:-1px;border-radius:12px;padding:1.5px;background:linear-gradient(90deg,#2F7EFE,#A11DFF,#FF1F80,#1BCC6E,#2F7EFE);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.75}
+.cvBarBox{position:relative;width:100%;background:#fff;border:1px solid rgb(172,158,236);border-radius:16px;box-shadow:rgba(16,27,59,.14) 0 10px 34px;transition:border-color .15s}
+.cvBarBox:before{content:"";position:absolute;inset:-1px;border-radius:16px;padding:2px;background:linear-gradient(90deg,rgb(240,170,140),rgb(232,82,200) 28%,rgb(140,40,232) 55%,rgb(76,28,240) 70%,rgb(214,72,226));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:0;transition:opacity .15s}
+.cvBarBox:focus-within{border-color:transparent}
+.cvBarBox:focus-within:before{opacity:1}
 .cvBarIn{display:flex;align-items:flex-start;gap:10px;padding:8px 8px 8px 14px;min-height:52px}
 .cvBarIn>.grip{margin-top:2px}
 .cvBarIn>svg{margin-top:10px;flex:0 0 auto}
@@ -160,24 +221,34 @@ svg{flex-shrink:0}
 .cvField textarea{flex:1;min-width:200px;padding:9px 0;border:0;outline:0;resize:none;font:inherit;font-size:14px;line-height:18px;height:36px;max-height:126px;background:transparent;color:var(--txt)}
 .cvField textarea::placeholder{color:var(--lite)}
 .cvTools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.chip{padding:5px 12px;font-size:14px;line-height:16px;color:var(--txt);background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.5);border-radius:100px;box-shadow:rgba(16,27,59,.14) 0 4px 14px;white-space:nowrap}
-.chip:hover{background:#fff}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{height:40px;padding:0 16px;font-family:var(--fm);font-weight:500;font-size:14px;line-height:20px;color:rgb(22,22,40);white-space:nowrap;border:1px solid transparent;border-radius:12px;
+ background:linear-gradient(rgb(250,250,253),rgb(250,250,253)) padding-box,linear-gradient(rgb(226,226,236),rgb(226,226,236)) border-box;box-shadow:rgba(16,27,59,.06) 0 2px 6px;transition:box-shadow .15s}
+.chip:hover,.chip:focus-visible{outline:0;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,rgb(234,124,220),rgb(214,78,196) 45%,rgb(96,62,208)) border-box;box-shadow:rgba(72,56,160,.16) 0 8px 22px}
 /* model picker */
 .mSel{display:flex;align-items:center;gap:6px;height:30px;max-width:156px;padding:0 8px 0 12px;font-size:12px;line-height:16px;color:var(--mut);border:1px solid var(--line2);border-radius:30px;background:#fff}
 .mSel .mi{width:20px;height:20px;margin-left:-6px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:4px;background:#fff;overflow:hidden}
 .mSel .mt{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .mSel .car{width:11px;height:6px;display:grid;place-items:center;transition:transform .15s}
 .mSel.open .car{transform:rotate(180deg)}
+.mSel{transition:background .12s,border-color .12s,color .12s}
+.mSel:hover,.mSel.open{background:rgb(244,242,250);border-color:rgb(213,210,236);color:var(--txt)}
+.mSel:active{background:rgb(236,233,248)}
+.mSel:focus-visible{outline:2px solid rgba(84,100,242,.35);outline-offset:1px}
 .mBox{bottom:38px;right:0;width:300px;font-size:13px}
 .mBox .dI{padding:8px 25px 8px 28px;border-radius:10px;font-size:14px}
 .mBox .dI.def{padding-left:25px}
 .mBox .dI.sel:before{left:11px}
 .mGrp{display:flex;align-items:center;gap:8px;margin:6px 8px 2px;padding:10px 8px 4px;border-top:1px solid var(--line2);font-family:var(--fr);font-size:11px;font-weight:600;line-height:14px;letter-spacing:.66px;text-transform:uppercase;cursor:default}
 .mGrp .mi{width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:4px;background:#fff}
-.clip{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--mut);background:#fff;border:1px solid var(--btnBd);border-radius:8px}
-.send{width:32px;height:32px;border-radius:50%;background:rgb(173,179,238);color:#fff;display:grid;place-items:center;transition:background .15s}
-.send.on{background:linear-gradient(135deg,#5767F6,#7a3cf0)}
+.clip{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--mut);background:#fff;border:1px solid var(--btnBd);border-radius:8px;transition:background .12s,border-color .12s,color .12s}
+.clip:hover{background:rgb(244,242,250);border-color:rgb(213,210,236);color:var(--txt)}
+.clip:active{background:rgb(236,233,248)}
+.clip:focus-visible{outline:2px solid rgba(84,100,242,.35);outline-offset:1px}
+.send{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,rgb(198,168,248),rgb(156,178,246));color:#fff;display:grid;place-items:center;cursor:default;transition:filter .15s,box-shadow .15s}
+.send.on{background:linear-gradient(135deg,rgb(162,44,236),rgb(70,88,240));box-shadow:0 3px 10px rgba(112,64,238,.32);cursor:pointer}
+.send.on:hover{filter:brightness(1.08)}
+.send.on:active{filter:brightness(.95)}
 .send.lg{width:34px;height:34px}
 .stopB{width:34px;height:34px;border-radius:50%;background:var(--txt);color:#fff;display:grid;place-items:center}
 .hBtn{width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--mut);border-radius:6px}
@@ -214,13 +285,17 @@ svg{flex-shrink:0}
 .mRes .bS{height:30px;font-size:13px;font-weight:500;padding:0 14px}
 .thumb{height:96px;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:#fff;margin-bottom:10px}
 .cIn{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--line2)}
-.cIn textarea{display:block;width:100%;height:76px;padding:12px 14px;font:inherit;font-size:14px;line-height:20px;border:1px solid rgb(192,200,226);border-radius:8px;resize:none;outline:0;background:#fff;color:var(--txt)}
-.cIn textarea:focus{border-color:var(--pri)}
+.cIn textarea{display:block;width:100%;height:76px;padding:12px 14px;font:inherit;font-size:14px;line-height:20px;border:1px solid rgb(172,158,236);border-radius:12px;resize:none;outline:0;background:#fff;color:var(--txt)}
+.cIn textarea:focus{border:2px solid transparent;padding:11px 13px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,rgb(240,170,140),rgb(232,82,200) 28%,rgb(140,40,232) 55%,rgb(76,28,240) 70%,rgb(214,72,226)) border-box}
 .cIn textarea::placeholder{color:var(--lite)}
 .cRow{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .files{display:flex;flex-wrap:wrap;gap:6px}
-.file{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;font-size:12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--mut)}
-.file b{font-weight:400;cursor:pointer}
+.file{position:relative;display:inline-flex;align-items:center;gap:8px;height:32px;max-width:220px;padding:0 12px 0 4px;border-radius:8px;background:rgb(244,242,250);font-size:13px;color:var(--txt)}
+.file .fIc{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto;border-radius:6px;background:rgb(228,225,246);color:rgb(36,33,60)}
+.file .fN{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:color .12s}
+.file .fX{position:absolute;right:4px;top:4px;width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:rgb(228,227,234);color:rgb(36,33,60);box-shadow:-14px 0 10px rgb(244,242,250);opacity:0;transition:opacity .12s}
+.file:hover .fX,.file .fX:focus-visible{opacity:1}
+.file .fX:hover{background:rgb(216,214,226)}
 /* minimized pill */
 .cvPill{position:absolute;right:24px;bottom:84px;height:42px;display:none;align-items:center;padding:0 4px 0 0;background:#fff;border:1px solid rgb(206,208,225);border-radius:100px;box-shadow:rgba(16,27,59,.13) 0 6px 20px;z-index:67}
 .cvPill.open{display:flex}
@@ -229,7 +304,11 @@ svg{flex-shrink:0}
 .cvPill .x:hover{background:rgb(241,243,248)}
 
 /* ---------- generated canvas (rendered in CRM tokens) ---------- */
-.gen{display:none}.gen.on{display:block}
+.gen{display:none}.gen.on{display:block;animation:genIn .35s ease-out}
+@keyframes genIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* a custom view owns the whole record area: the standard header, related list and Overview/Timeline bar give way to the design */
+#page.custom .rHead,#page.custom .rl,#page.custom .tabsBar{display:none}
+#page.custom .scroll{padding:16px 20px}
 .band{border-radius:8px;padding:20px 24px;color:#fff;display:flex;align-items:center;gap:16px;margin-bottom:12px;background:linear-gradient(110deg,rgb(18,77,195),rgb(87,103,246) 45%,rgb(161,29,255))}
 .band .av{flex-shrink:0;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid #fff;display:grid;place-items:center;font-size:24px}
 .band .nm{font-family:var(--fs);font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -292,6 +371,16 @@ svg{flex-shrink:0}
 @keyframes sp{to{transform:rotate(360deg)}}
 .scF{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;visibility:hidden}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--txt);color:#fff;padding:9px 16px;border-radius:6px;font-size:13px;z-index:999;display:none}
+/* AI-working edge glow (shown while Canvas AI is generating) */
+@property --aiA{syntax:'<angle>';inherits:false;initial-value:0deg}
+.aiGlow{position:absolute;inset:0;pointer-events:none;z-index:90;opacity:0;transition:opacity .45s ease}
+body.aiBusy .aiGlow{opacity:1}
+.aiGlow:before,.aiGlow:after{content:"";position:absolute;inset:0;background:conic-gradient(from var(--aiA),#2F7EFE,#A11DFF,#FF1F80,#FF8A3D,#1BCC6E,#2F7EFE);animation:aiSpin 6s linear infinite}
+.aiGlow:before{padding:1.5px;opacity:.65;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.aiGlow:after{opacity:.4;-webkit-mask:linear-gradient(to right,#000,transparent 60px,transparent calc(100% - 60px),#000),linear-gradient(to bottom,#000,transparent 60px,transparent calc(100% - 60px),#000);mask:linear-gradient(to right,#000,transparent 60px,transparent calc(100% - 60px),#000),linear-gradient(to bottom,#000,transparent 60px,transparent calc(100% - 60px),#000);animation:aiSpin 6s linear infinite,aiBreathe 3s ease-in-out infinite}
+@keyframes aiSpin{to{--aiA:360deg}}
+@keyframes aiBreathe{0%,100%{opacity:.1}50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.aiGlow:before,.aiGlow:after{animation:none}}
 .mockCtls{position:fixed;left:440px;top:13px;z-index:300;display:flex;gap:8px}
 .mockCtl{background:#fff;border:1px dashed rgb(163,172,255);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--mut)}
 /* inline banner (input bar + chat) - matches CRM informational banner */
@@ -338,38 +427,42 @@ svg{flex-shrink:0}
 <div class="app">
  <!-- ============ SIDEBAR ============ -->
  <aside class="side">
-  <div class="sTop"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 15a5 5 0 0 1 4-8 6 6 0 0 1 11 3 4 4 0 0 1-1 8H8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span class="appName">Zoho CRM</span><span class="sIco"><svg width="18" height="16" viewBox="0 0 18 16"><rect x="1" y="1.5" width="16" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 2v12" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
-  <div class="nav">
-   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 7l6-5 6 5v7H2z" fill="none" stroke="rgb(90,120,255)" stroke-width="1.5" stroke-linejoin="round"/></svg>Home</div>
-   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="rgb(255,118,33)" stroke-width="1.5"/><path d="M5 8h6" stroke="rgb(255,118,33)" stroke-width="1.5"/></svg>Workqueue</div>
-   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 14V8M8 14V3M13 14v-4" stroke="rgb(255,94,94)" stroke-width="1.8" stroke-linecap="round"/></svg>Reports</div>
-   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="rgb(181,108,255)" stroke-width="1.5"/><path d="M8 2v6h6" fill="none" stroke="rgb(181,108,255)" stroke-width="1.5"/></svg>Analytics</div>
-   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="3" fill="none" stroke="rgb(255,176,32)" stroke-width="1.5"/><circle cx="6" cy="8.5" r="1" fill="rgb(255,176,32)"/><circle cx="10" cy="8.5" r="1" fill="rgb(255,176,32)"/></svg>Agents<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
-   <div class="nI"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 9l6-6M6 12l7-7M5 5l6 6" stroke="rgb(255,197,61)" stroke-width="1.5" stroke-linecap="round"/></svg>MCP</div>
-  </div>
-  <div class="sSec">
-   <div class="ts"><b>CT</b><span>CRM Teamspace</span><svg width="10" height="6"><path d="M0 0h10L5 6z" fill="currentColor"/></svg><svg class="dots" width="14" height="4"><circle cx="2" cy="2" r="1.6" fill="currentColor"/><circle cx="7" cy="2" r="1.6" fill="currentColor"/><circle cx="12" cy="2" r="1.6" fill="currentColor"/></svg></div>
-   <div class="sSearch"><svg width="15" height="15"><use href="#icSearch"/></svg>Search</div>
-   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Sales<svg class="chev" width="11" height="6"><use href="#icChev"/></svg></div>
-   <div class="sub">Leads</div><div class="sub on">Contacts</div><div class="sub">Accounts</div><div class="sub">Deals</div><div class="sub">Forecasts</div><div class="sub">Documents</div><div class="sub">Campaigns</div>
-   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Activities<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
-   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Inventory<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
-   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Support<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
-   <div class="grp"><svg width="14" height="13"><use href="#icFold"/></svg>Integrations<svg class="chev" width="11" height="6"><use href="#icCar"/></svg></div>
-   <div class="lone">LeadChain</div><div class="lone">Services</div><div class="lone">Projects</div><div class="lone">Voice of the Customer</div>
-  </div>
- </aside>
+   <div style="display:flex;flex-direction:column;gap:3px">
+    <div class="smHead"><button class="smApp"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="5" fill="#5464F2"/><path d="M18.2347 20.9999C17.4806 21.004 16.7331 20.8531 16.0351 20.5559C15.3371 20.2587 14.7024 19.821 14.1672 19.2681L11.1536 16.1257C10.9553 15.9188 10.7982 15.6734 10.6911 15.4033C10.584 15.1333 10.529 14.8439 10.5294 14.5518C10.5297 14.2596 10.5853 13.9704 10.6931 13.7006C10.8008 13.4308 10.9585 13.1858 11.1573 12.9794C11.5586 12.5627 12.1026 12.329 12.6695 12.3298C12.9502 12.3301 13.228 12.388 13.4873 12.5002C13.7465 12.6123 13.9819 12.7765 14.1801 12.9833L16.9534 15.8582C17.0016 15.9229 17.0624 15.9762 17.1318 16.0146C17.2013 16.053 17.2778 16.0756 17.3562 16.0808C17.4347 16.0861 17.5134 16.0739 17.587 16.0452C17.6606 16.0164 17.7275 15.9716 17.7832 15.9139C17.839 15.8562 17.8823 15.7868 17.9103 15.7103C17.9383 15.6338 17.9503 15.552 17.9456 15.4703C17.9409 15.3886 17.9196 15.3089 17.8831 15.2364C17.8465 15.164 17.7956 15.1004 17.7336 15.05L14.7145 11.9115C14.191 11.3739 13.5403 10.99 12.8284 10.7986C12.1164 10.6071 11.3685 10.615 10.6604 10.8213C9.95227 11.0277 9.30917 11.4252 8.79625 11.9736C8.28333 12.5221 7.91883 13.2018 7.73968 13.9441C7.56053 14.6864 7.57312 15.4648 7.77615 16.2004C7.97918 16.936 8.36544 17.6026 8.89579 18.1328C9.42614 18.6629 10.0817 19.0377 10.7961 19.2192C11.5105 19.4006 12.2582 19.3823 12.9636 19.1661C13.0368 19.1431 13.1127 19.1315 13.1891 19.1314C13.3608 19.1325 13.5276 19.1908 13.665 19.2979C13.8025 19.4049 13.9033 19.555 13.9527 19.726C14.0118 19.9366 13.9884 20.1629 13.8875 20.3554C13.7867 20.548 13.6167 20.6912 13.4147 20.7536C12.4274 21.0568 11.3802 21.0805 10.3812 20.822C9.38212 20.5636 8.4674 20.0325 7.73133 19.2835C6.65094 18.1877 6.02915 16.6929 6.0008 15.1231C5.98166 13.9294 6.30436 12.7567 6.92779 11.7545C7.55122 10.7524 8.44717 9.966 9.5015 9.49565C10.5558 9.0253 11.7208 8.89224 12.848 9.11343C13.9753 9.33461 15.0138 9.90002 15.8312 10.7376L18.854 13.8762C19.2218 14.3001 19.4191 14.8549 19.4051 15.4259C19.3912 15.9969 19.1672 16.5406 18.7792 16.9446C18.3913 17.3486 17.8691 17.5821 17.3205 17.597C16.7719 17.6118 16.2387 17.4068 15.8312 17.0243L13.0579 14.1513C12.9544 14.0467 12.8158 13.9882 12.6715 13.9882C12.5272 13.9882 12.3886 14.0467 12.2851 14.1513C12.2342 14.2041 12.1938 14.2668 12.1663 14.3358C12.1387 14.4048 12.1246 14.4788 12.1246 14.5535C12.1246 14.6283 12.1387 14.7023 12.1663 14.7713C12.1938 14.8403 12.2342 14.903 12.2851 14.9557L15.3005 18.0904C15.7881 18.593 16.3871 18.9628 17.0446 19.1671C17.7021 19.3715 18.3979 19.4041 19.0704 19.262C19.7429 19.1199 20.3713 18.8076 20.9003 18.3526C21.4292 17.8977 21.8423 17.314 22.103 16.6534C22.3637 15.9927 22.464 15.2754 22.395 14.5648C22.326 13.8542 22.0899 13.1723 21.7074 12.5793C21.325 11.9863 20.8081 11.5005 20.2024 11.1648C19.5967 10.8292 18.9209 10.6541 18.2347 10.6549C17.8805 10.6556 17.5277 10.7021 17.1845 10.7934L17.0348 10.8377C16.9614 10.8593 16.8855 10.8704 16.8092 10.8704C16.6382 10.8698 16.4719 10.8121 16.3348 10.7057C16.1977 10.5994 16.097 10.45 16.0475 10.2797C16.0174 10.1754 16.0074 10.066 16.0181 9.95777C16.0288 9.84951 16.06 9.74452 16.1098 9.64884C16.1597 9.55316 16.2272 9.46868 16.3085 9.40025C16.3898 9.33183 16.4833 9.28082 16.5836 9.25016C16.6613 9.22707 16.7242 9.20782 16.787 9.19243C17.5795 8.97836 18.4066 8.94242 19.2134 9.08701C20.0203 9.23159 20.7883 9.55339 21.4663 10.031C22.1443 10.5086 22.7168 11.131 23.1457 11.8568C23.5746 12.5826 23.85 13.3952 23.9536 14.2405C24.0573 15.0857 23.9867 15.9443 23.7467 16.7589C23.5067 17.5736 23.1027 18.3257 22.5617 18.9652C22.0206 19.6047 21.3549 20.1169 20.6088 20.4678C19.8627 20.8186 19.0534 21 18.2347 20.9999Z" fill="white"/></svg><span class="nm">Zoho CRM</span><span class="smCaret"><svg width="9" height="6" viewBox="0 0 10 6" fill="currentColor"><path d="M0 0h10L5 6z"/></svg></span></button><button class="smTog" title="Hide Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="0.75" y="1.75" width="14.5" height="12.5" rx="3.25" stroke="currentColor" stroke-width="1.5"/><path d="M5 2V13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <div class="smSec div">
+     <button class="smI" onclick="smPick(this)"><span class="ic"><svg width="24" height="24" viewBox="0 0 25 25" fill="none"><path d="M10.4859 17.1525L13.8193 17.1525M19.6526 10.6112L19.6526 17.1249C19.6526 18.9811 18.1602 20.4859 16.3193 20.4859L7.98592 20.4859C6.14497 20.4859 4.65259 18.9811 4.65259 17.1249L4.65259 10.6112C4.65259 9.60202 5.10229 8.64629 5.87747 8.00798L10.0441 4.577C11.2712 3.56661 13.034 3.56661 14.261 4.577L18.4277 8.00798C19.2029 8.64629 19.6526 9.60202 19.6526 10.6112Z" stroke="#5A78FF" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="lb">Home</span></button><button class="smI" onclick="smPick(this)"><span class="ic"><svg width="24" height="24" viewBox="0 0 25 25" fill="none"><path d="M19.1201 12.6686C19.1201 14.1487 18.6812 15.5957 17.8588 16.8264C17.0365 18.0571 15.8677 19.0163 14.5002 19.5828C13.1327 20.1492 11.6279 20.2974 10.1762 20.0086C8.72445 19.7199 7.39096 19.0071 6.34432 17.9605C5.29768 16.9138 4.58491 15.5803 4.29614 14.1286C4.00738 12.6769 4.15558 11.1721 4.72202 9.80461C5.28846 8.43711 6.24768 7.26829 7.4784 6.44595C8.70911 5.62361 10.156 5.18469 11.6362 5.18469" stroke="#9859FF" stroke-width="1.5" stroke-linecap="round"/><path d="M19.6522 12.6686C19.9283 12.6686 20.1537 12.4445 20.1375 12.1689C20.0818 11.2214 19.8681 10.2887 19.504 9.40961C19.076 8.37639 18.4487 7.43758 17.6579 6.64678C16.8671 5.85598 15.9283 5.22869 14.8951 4.80071C14.016 4.4366 13.0833 4.22283 12.1358 4.16714C11.8601 4.15093 11.6361 4.37632 11.6361 4.65246L11.6361 11.6686C11.6361 12.2209 12.0838 12.6686 12.6361 12.6686L19.6522 12.6686Z" stroke="#9859FF" stroke-width="1.5"/></svg></span><span class="lb">Dashboards</span></button><button class="smI" onclick="smPick(this)"><span class="ic"><svg width="24" height="24" viewBox="0 0 25 25" fill="none"><path d="M15.7081 8.26357L15.7081 16.5969M12.1526 11.708L12.1526 16.5969M8.59703 13.0414L8.59703 16.5969M12.1526 20.1525C8.81949 20.1525 7.15294 20.1525 5.98465 19.3036C5.60734 19.0295 5.27553 18.6977 5.0014 18.3204C4.15259 17.1521 4.15259 15.4856 4.15259 12.1525C4.15259 8.81937 4.15259 7.15282 5.0014 5.98453C5.27553 5.60722 5.60734 5.27541 5.98465 5.00128C7.15294 4.15246 8.81949 4.15246 12.1526 4.15246C15.4857 4.15246 17.1522 4.15246 18.3205 5.00128C18.6978 5.27541 19.0296 5.60722 19.3038 5.98453C20.1526 7.15282 20.1526 8.81937 20.1526 12.1525C20.1526 15.4856 20.1526 17.1521 19.3038 18.3204C19.0296 18.6977 18.6978 19.0295 18.3205 19.3036C17.1522 20.1525 15.4857 20.1525 12.1526 20.1525Z" stroke="#F14E89" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="lb">Reports</span></button><button class="smI" onclick="smPick(this)"><span class="ic"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M14.625 5.13281H3.375C2.13236 5.13281 1.125 6.14017 1.125 7.38281V14.6953C1.125 15.938 2.13236 16.9453 3.375 16.9453H14.625C15.8676 16.9453 16.875 15.938 16.875 14.6953V7.38281C16.875 6.14017 15.8676 5.13281 14.625 5.13281Z" stroke="#F18E0A" stroke-width="1.5"/><path d="M13.7812 1.05469H4.21875C3.98575 1.05469 3.79688 1.24357 3.79688 1.47656C3.79688 1.70956 3.98575 1.89844 4.21875 1.89844H13.7812C14.0142 1.89844 14.2031 1.70956 14.2031 1.47656C14.2031 1.24357 14.0142 1.05469 13.7812 1.05469Z" fill="#F18E0A" stroke="#F18E0A" stroke-width="0.75"/><path d="M5.76562 9.35156C5.76562 9.11857 5.57675 8.92969 5.34375 8.92969C5.11075 8.92969 4.92188 9.11857 4.92188 9.35156C4.92188 9.58456 5.11075 9.77344 5.34375 9.77344C5.57675 9.77344 5.76562 9.58456 5.76562 9.35156Z" fill="#F18E0A" stroke="#F18E0A" stroke-width="0.75"/><path d="M13.2188 8.92969H8.71875C8.48575 8.92969 8.29688 9.11857 8.29688 9.35156C8.29688 9.58456 8.48575 9.77344 8.71875 9.77344H13.2188C13.4517 9.77344 13.6406 9.58456 13.6406 9.35156C13.6406 9.11857 13.4517 8.92969 13.2188 8.92969Z" fill="#F18E0A" stroke="#F18E0A" stroke-width="0.75"/><path d="M5.76562 12.7266C5.76562 12.4936 5.57675 12.3047 5.34375 12.3047C5.11075 12.3047 4.92188 12.4936 4.92188 12.7266C4.92188 12.9596 5.11075 13.1484 5.34375 13.1484C5.57675 13.1484 5.76562 12.9596 5.76562 12.7266Z" fill="#F18E0A" stroke="#F18E0A" stroke-width="0.75"/><path d="M12.0938 12.3047H8.71875C8.48575 12.3047 8.29688 12.4936 8.29688 12.7266C8.29688 12.9596 8.48575 13.1484 8.71875 13.1484H12.0938C12.3267 13.1484 12.5156 12.9596 12.5156 12.7266C12.5156 12.4936 12.3267 12.3047 12.0938 12.3047Z" fill="#F18E0A" stroke="#F18E0A" stroke-width="0.75"/></svg></span><span class="lb">Workqueue</span></button><button class="smI" onclick="smPick(this)"><span class="ic"><svg width="24" height="24" viewBox="0 0 25 25" fill="none"><path d="M17.3056 12.9453L19.4677 15.1074M18.9631 8.47674C18.9631 5.88217 17.6659 4.15246 14.6389 4.15246L7.72003 4.15246C4.69303 4.15246 3.39575 5.88217 3.39575 8.47674L3.39575 15.828C3.39575 18.4226 4.69303 20.1523 7.72003 20.1523L8.80109 20.1523M7.72003 8.94568L9.44974 8.94568M7.72003 12.6858L11.5831 12.6858M20.4658 14.0877C20.7497 13.8039 20.9092 13.4189 20.9092 13.0175C20.9092 12.6161 20.7497 12.2311 20.4658 11.9472C20.182 11.6634 19.797 11.5039 19.3956 11.5039C18.9942 11.5039 18.6092 11.6634 18.3254 11.9472L12.2606 17.9903L12.2606 20.1525L14.4227 20.1525L20.4658 14.0877Z" stroke="#46C287" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">My Requests</span></button>
+    </div>
+   </div>
+   <div class="smTs"><button class="nmBtn"><span class="sq">CT</span><span class="tn">CRM Teamspace</span><span class="smCaret"><svg width="9" height="6" viewBox="0 0 10 6" fill="currentColor"><path d="M0 0h10L5 6z"/></svg></span></button><button class="dots" title="More options"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></button></div>
+   <div class="smSearch"><label><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M7.01667 12.223C9.8922 12.223 12.2233 9.89196 12.2233 7.01643C12.2233 4.14089 9.8922 1.80981 7.01667 1.80981C4.14114 1.80981 1.81006 4.14089 1.81006 7.01643C1.81006 9.89196 4.14114 12.223 7.01667 12.223Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/><path d="M14.4215 14.1901L11.0662 10.8347" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"/></svg><input placeholder="Search Modules" aria-label="Search Modules"></label></div>
+   <div class="smSec">
+    <button class="smI hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.8 7.2V5.1L14.9 3L15.6 4.4L17 5.1L14.9 7.2H12.8ZM12.8 7.2L9.99998 9.99996M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3M13.5 10C13.5 11.933 11.933 13.5 10 13.5C8.067 13.5 6.5 11.933 6.5 10C6.5 8.067 8.067 6.5 10 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">Leads</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI on hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 12.3333C11.6108 12.3333 12.9167 11.0275 12.9167 9.41667C12.9167 7.80584 11.6108 6.5 10 6.5C8.38917 6.5 7.08333 7.80584 7.08333 9.41667C7.08333 11.0275 8.38917 12.3333 10 12.3333ZM10 12.3333C9.03077 12.3333 8.08041 12.6015 7.25419 13.1083C6.42796 13.615 5.75807 14.3404 5.31866 15.2044M10 12.3333C10.9692 12.3333 11.9195 12.6015 12.7458 13.1082C13.572 13.615 14.2419 14.3404 14.6813 15.2043M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">Contacts</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2.5 16.6666H17.5M4.16667 16.6666V4.99992C4.16667 4.07944 4.91286 3.33325 5.83333 3.33325H10C10.9205 3.33325 11.6667 4.07944 11.6667 4.99992V16.6666M11.6667 8.33325H14.1667C15.0871 8.33325 15.8333 9.07944 15.8333 9.99992V16.6666M6.66667 6.66659H9.16667M6.66667 9.99992H9.16667M6.66667 13.3333H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="lb">Accounts</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4.593 6.67044L14.1466 3.19011C14.5366 2.95009 15.024 3.19011 15.219 3.67015C15.3165 3.79017 15.3165 3.91018 15.3165 4.1502V6.3104M15.4011 16.904H4.5085C3.60911 16.904 2.90959 16.0888 3.00952 15.0697V8.49689C3.00952 7.47784 3.70904 6.66261 4.5085 6.66261H15.4011C16.3005 6.66261 17 7.47784 17 8.49689V14.9678C16.9001 16.0888 16.2005 16.904 15.4011 16.904Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="11.5957" r="1.5" fill="currentColor"/></svg></span><span class="lb">Deals</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.49998 14.4753L6.89267 11.2645C7.07942 11.0878 7.36978 11.0815 7.564 11.25L8.90423 12.4127C9.10069 12.5831 9.39499 12.5745 9.58111 12.3928L13.3119 8.7517" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.3101 8.5H13.3542V10.5442" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 16.5H13.5C15.1569 16.5 16.5 15.1569 16.5 13.5V6.5C16.5 4.84315 15.1569 3.5 13.5 3.5H6.5C4.84315 3.5 3.5 4.84315 3.5 6.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">Forecasts</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8.4 14.5269V16.4C8.4 17.2837 9.11634 18 10 18C10.8837 18 11.6 17.2837 11.6 16.4V14.5269M10 2V2.8M2.8 10H2M4.8 4.8L4.31992 4.31992M15.2 4.8L15.6802 4.31992M18 10H17.2M14.8 10C14.8 12.651 12.651 14.8 10 14.8C7.34903 14.8 5.2 12.651 5.2 10C5.2 7.34903 7.34903 5.2 10 5.2C12.651 5.2 14.8 7.34903 14.8 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">Solutions</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7.71935C3 6.90185 3 6.4931 3.15224 6.12556C3.30448 5.75802 3.59351 5.46899 4.17157 4.89093L4.45343 4.60907C5.03149 4.03101 5.32052 3.74198 5.68806 3.58974C6.0556 3.4375 6.46435 3.4375 7.28185 3.4375H12.7181C13.5356 3.4375 13.9444 3.4375 14.3119 3.58974C14.6795 3.74198 14.9685 4.03101 15.5466 4.60907L15.8284 4.89093C16.4065 5.46899 16.6955 5.75802 16.8478 6.12556C17 6.4931 17 6.90185 17 7.71935V12.5625C17 14.4481 17 15.3909 16.4142 15.9767C15.8284 16.5625 14.8856 16.5625 13 16.5625H7C5.11438 16.5625 4.17157 16.5625 3.58579 15.9767C3 15.3909 3 14.4481 3 12.5625V7.71935Z" stroke="currentColor" stroke-width="1.5"/><path d="M3 6.9375H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.4791 6.9375L7.52075 6.9375C7.31451 6.9375 7.21139 6.9375 7.14732 7.00157C7.08325 7.06564 7.08325 7.16876 7.08325 7.375L7.08325 10.1458C7.08325 10.815 7.08325 11.1496 7.1698 11.3295C7.36299 11.731 7.82699 11.9231 8.24748 11.7759C8.43584 11.7099 8.67245 11.4733 9.14565 11.0001C9.36481 10.7809 9.4744 10.6714 9.59091 10.6097C9.8468 10.4744 10.153 10.4744 10.4089 10.6097C10.5254 10.6714 10.635 10.7809 10.8542 11.0001C11.3274 11.4733 11.564 11.7099 11.7524 11.7759C12.1728 11.9231 12.6368 11.731 12.83 11.3295C12.9166 11.1496 12.9166 10.815 12.9166 10.1458V7.375C12.9166 7.16876 12.9166 7.06564 12.8525 7.00157C12.7884 6.9375 12.6853 6.9375 12.4791 6.9375Z" fill="currentColor"/></svg></span><span class="lb">Products</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button>
+    <div class="smF open"><button class="smI" onclick="this.parentNode.classList.toggle('open')"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 0 1 2-2h3.5l2 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">Activity</span><span class="chev"><svg width="8" height="6" viewBox="0 0 10 6" fill="none"><path d="M8.75 0.75L4.75 4.75L0.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="kids"><button class="smI sub hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9.07582 11.1084C7.69385 9.69061 6.30456 8.06271 6.92218 7.47056C7.83362 6.58215 8.64136 5.98243 7.06707 3.96212C5.49279 1.94182 4.36369 3.4275 3.45225 4.31591C2.43954 5.30304 3.2906 9.13424 7.05283 12.8927C10.7151 16.6498 14.6118 17.7098 15.5247 16.7114C16.4361 15.8229 17.9602 14.7323 15.9708 13.1068C14.1872 11.6493 13.5122 12.1354 12.7348 12.8919C12.5525 13.0693 12.4096 13.3484 12.1555 13.3616C11.5327 13.3939 10.2002 12.3526 9.07582 11.1084Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/></svg></span><span class="lb">Calls</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI sub hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="11.5254" y="9.49414" width="1.97261" height="1.97261" rx="0.5" fill="currentColor"/><rect x="6.53564" y="9.43066" width="1.97261" height="1.97261" rx="0.5" fill="currentColor"/><rect x="11.4871" y="12.4951" width="1.97261" height="1.97261" rx="0.5" fill="currentColor"/><rect x="6.49731" y="12.4316" width="1.97261" height="1.97261" rx="0.5" fill="currentColor"/><path d="M17.0376 7.11483L3.03874 6.93575M13.2189 1.60126L13.1921 3.69864M6.99721 1.52166L6.97038 3.61905M6.64417 16.9578L13.177 17.0414C14.4837 17.0581 15.137 17.0664 15.6394 16.8113C16.0814 16.5868 16.443 16.2242 16.6725 15.7756C16.9333 15.2655 16.9419 14.5935 16.9591 13.2494L17.0451 6.52999C17.0623 5.18597 17.0709 4.51397 16.8231 3.99737C16.6052 3.54295 16.253 3.17126 15.8169 2.93557C15.3212 2.66762 14.6679 2.65926 13.3612 2.64255L6.82838 2.55898C5.52169 2.54226 4.86835 2.5339 4.36592 2.78908C3.92397 3.01354 3.56234 3.3761 3.33288 3.82479C3.07202 4.33488 3.06342 5.00689 3.04623 6.35091L2.96027 13.0704C2.94307 14.4144 2.93448 15.0864 3.18221 15.603C3.40011 16.0574 3.75234 16.4291 4.18841 16.6648C4.68415 16.9327 5.33749 16.9411 6.64417 16.9578Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">Meetings</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI sub hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8.24023 3.07349L12.9709 3.134" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/><path d="M14.9983 3.15977L15.9637 3.17212C16.3499 3.17706 16.6346 3.56628 16.6285 4.04816L16.4785 15.7701C16.4723 16.252 16.1778 16.6338 15.7916 16.6289L4.59251 16.4856C4.20634 16.4806 3.92164 16.0914 3.9278 15.6095L4.07899 3.79123C4.08516 3.30934 4.37972 2.92753 4.76589 2.93247L6.3106 2.95223" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/><path d="M7.66748 10.1024L9.5737 12.0546L13.4848 8.24891" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">Tasks</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button></div></div>
+    <div class="smF"><button class="smI" onclick="this.parentNode.classList.toggle('open')"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 0 1 2-2h3.5l2 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lb">Inventory</span><span class="chev"><svg width="8" height="6" viewBox="0 0 10 6" fill="none"><path d="M8.75 0.75L4.75 4.75L0.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="kids"><button class="smI sub hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="lb">Purchase Orders</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button><button class="smI sub hasMore" onclick="smPick(this)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="lb">Sales Orders</span><span class="more" role="button" title="More actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg></span></button></div></div>
+   </div>
+  </aside>
 
  <!-- ============ MAIN ============ -->
  <section class="main" id="main">
   <div class="top"><h1>Contacts</h1>
-   <div class="tSearch"><svg width="15" height="15" style="color:var(--mut)"><use href="#icSearch"/></svg>Search records</div>
-   <div class="tPlus"><svg width="12" height="12"><use href="#icPlus"/></svg></div>
-   <div class="tIcons"><svg width="18" height="18"><use href="#zia"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 13V8a5 5 0 0 1 10 0v5l1 1.5H3z M7 16h4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="3" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h14M6 1.5v3M12 1.5v3" stroke="currentColor" stroke-width="1.4"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 6l2-4h10l2 4v2a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0zM3 9v7h12V9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.5v2.5M9 14v2.5M1.5 9H4M14 9h2.5M3.7 3.7l1.8 1.8M12.5 12.5l1.8 1.8M3.7 14.3l1.8-1.8M12.5 5.5l1.8-1.8" stroke="currentColor" stroke-width="1.4"/></svg><span class="tAv"></span><svg width="18" height="18" viewBox="0 0 18 18"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/></g></svg></div>
+   <div class="tbR">
+    <div class="tSearch"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14.9457 14.8181L11.2499 11.1223M12.5244 6.91673C12.5244 10.0841 9.95674 12.6517 6.78941 12.6517C3.62208 12.6517 1.05444 10.0841 1.05444 6.91673C1.05444 3.74939 3.62208 1.18176 6.78941 1.18176C9.95674 1.18176 12.5244 3.74939 12.5244 6.91673Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/></svg>Search</div>
+    <button class="tAdd" title="Create"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="0.5" y="0.5" width="27" height="27" rx="7.5" fill="#F0F1FF" stroke="#5464F2"/><path d="M14.5 9V20M20 14.5H9" stroke="#5464F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="tGrp">
+     <button class="tIco" title="Notifications"><svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M10.7916 15.6429C9.76849 16.7789 8.17249 16.7924 7.1396 15.6429M9 13.3857C13.2294 13.3857 15.186 12.8432 15.375 10.6654C15.375 8.4891 14.0109 8.62904 14.0109 5.95883C14.0109 3.87311 12.0339 1.5 9 1.5C5.96608 1.5 3.98914 3.87311 3.98914 5.95883C3.98914 8.62904 2.625 8.4891 2.625 10.6654C2.81471 12.8514 4.77133 13.3857 9 13.3857Z" stroke="#616E88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tBadge">3</span></button>
+     <button class="tIco" title="Calendar"><svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M12.3315 9.98254H12.3384M9.00347 9.98254H9.01042M5.66839 9.98254H5.67534M12.3315 12.8976H12.3384M9.00347 12.8976H9.01042M5.66839 12.8976H5.67534" stroke="#616E88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.31948 7.05319H15.6874M12.0328 1.5V3.96808M5.97413 1.5V3.96808M12.1787 2.6844H5.82822C3.6257 2.6844 2.25 3.91135 2.25 6.16667V12.9539C2.25 15.2447 3.6257 16.5 5.82822 16.5H12.1718C14.3812 16.5 15.75 15.266 15.75 13.0106V6.16667C15.7569 3.91135 14.3882 2.6844 12.1787 2.6844Z" stroke="#616E88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     <button class="tIco" title="Marketplace"><svg width="20" height="20" viewBox="0 0 18 17" fill="none"><path d="M2.18206 7.67621V12.0638C2.18206 14.224 3.52721 15.75 5.68949 15.75H11.8746C14.0369 15.75 15.382 14.224 15.382 12.0638V7.67621M6.50206 11.91H11.5421M1.53492 2.31302L0.819969 4.79911C0.768289 4.97881 0.737956 5.16533 0.754524 5.35159C0.884252 6.81001 2.01112 7.94999 3.38206 7.94999C4.84009 7.94999 6.02206 6.66057 6.02206 5.07C6.02206 6.66057 7.20403 7.94999 8.66206 7.94999C10.1201 7.94999 11.3021 6.66057 11.3021 5.07C11.3021 6.66057 12.484 7.94999 13.9421 7.94999C15.313 7.94999 16.4399 6.81001 16.5696 5.35159C16.5862 5.16533 16.5558 4.97881 16.5041 4.79911L15.7892 2.31302C15.523 1.38751 14.6763 0.75 13.7133 0.75H3.61078C2.64777 0.75 1.80108 1.38751 1.53492 2.31302Z" stroke="#616E88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     <button class="tIco" title="Setup"><svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.6049 5.71814L15.1381 4.90807C14.7432 4.22263 13.868 3.98617 13.1816 4.37946C12.8549 4.57194 12.465 4.62654 12.098 4.53124C11.7309 4.43594 11.4169 4.19857 11.2251 3.87146C11.1017 3.66354 11.0354 3.42672 11.0328 3.18496C11.044 2.79734 10.8977 2.42173 10.6275 2.14368C10.3572 1.86563 9.98584 1.70882 9.59807 1.70898H8.65756C8.27766 1.70898 7.91342 1.86036 7.64544 2.12964C7.37745 2.39891 7.22782 2.76387 7.22965 3.14377C7.21839 3.92812 6.5793 4.55804 5.79486 4.55795C5.5531 4.55544 5.31628 4.48914 5.10836 4.36574C4.42199 3.97244 3.54677 4.2089 3.15184 4.89434L2.6507 5.71814C2.25625 6.40272 2.48949 7.27738 3.17244 7.67466C3.61637 7.93096 3.88984 8.40462 3.88984 8.91722C3.88984 9.42982 3.61637 9.90349 3.17244 10.1598C2.49036 10.5544 2.25686 11.4269 2.6507 12.1094L3.12438 12.9264C3.30942 13.2603 3.61989 13.5066 3.98708 13.611C4.35428 13.7154 4.74792 13.6691 5.0809 13.4824C5.40825 13.2914 5.79833 13.2391 6.16444 13.3371C6.53056 13.435 6.84237 13.6752 7.03056 14.0042C7.15396 14.2121 7.22027 14.4489 7.22278 14.6907C7.22278 15.4831 7.86515 16.1255 8.65756 16.1255H9.59807C10.3878 16.1255 11.0291 15.4873 11.0328 14.6975C11.031 14.3165 11.1816 13.9504 11.4511 13.681C11.7205 13.4115 12.0865 13.2609 12.4676 13.2628C12.7088 13.2692 12.9447 13.3353 13.1541 13.455C13.8387 13.8494 14.7134 13.6162 15.1107 12.9332L15.6049 12.1094C15.7963 11.781 15.8488 11.3899 15.7508 11.0227C15.6529 10.6555 15.4126 10.3424 15.0832 10.1529C14.7538 9.9634 14.5135 9.65036 14.4155 9.28313C14.3176 8.91591 14.3701 8.52479 14.5615 8.1964C14.6859 7.97918 14.866 7.79907 15.0832 7.67466C15.762 7.2776 15.9947 6.40805 15.6049 5.725V5.71814Z" stroke="#616E88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.1084 8.91722C11.1084 10.0092 10.2232 10.8943 9.13125 10.8943C8.03932 10.8943 7.15413 10.0092 7.15413 8.91722C7.15413 7.82529 8.03932 6.94011 9.13125 6.94011C10.2232 6.94011 11.1084 7.82529 11.1084 8.91722Z" stroke="#616E88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     <button class="tIco" title="Zia"><svg width="20" height="20" viewBox="0 0 21 20" fill="none"><circle cx="12.5" cy="2.5" r="1.25" fill="#616E88"/><path d="M1.21212 5.06579H5.4355C6.22782 5.06579 6.70544 5.94331 6.2753 6.60869L0.99743 14.7729C0.567282 15.4383 1.04491 16.3158 1.83723 16.3158H9.18341C9.52667 16.3158 9.84594 16.1397 10.0291 15.8494L15.6676 6.91343C16.1311 6.17898 17.2461 6.34376 17.4773 7.18087L19.4792 14.43C19.6964 15.2165 18.9311 15.918 18.1665 15.6334L8.47001 12.0246C7.86125 11.798 7.62668 11.0602 7.9928 10.5237L10.9091 6.25" stroke="#616E88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <button class="tAv" title="Profile">A</button>
+    <button class="tApps" title="All apps"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><g fill="#616E88"><circle cx="1.6" cy="1.6" r="1.6"/><circle cx="8" cy="1.6" r="1.6"/><circle cx="14.4" cy="1.6" r="1.6"/><circle cx="1.6" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="14.4" cy="8" r="1.6"/><circle cx="1.6" cy="14.4" r="1.6"/><circle cx="8" cy="14.4" r="1.6"/><circle cx="14.4" cy="14.4" r="1.6"/></g></svg></button>
+   </div>
   </div>
 
   <div class="row">
    <div class="page" id="page">
+    <div class="aiGlow" aria-hidden="true"></div>
     <div class="rHead">
      <span class="back"><svg width="17" height="14" viewBox="0 0 17 14"><path d="M7 1L1 7l6 6M1 7h15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
      <div class="rAv">K</div>
@@ -411,7 +504,7 @@ svg{flex-shrink:0}
        <button class="bP">Add Related List</button>
        <span class="lbl">Record detail page views :</span>
        <div class="dd"><button class="vSel" id="vSel" onclick="tog('vBox')"><span id="vLbl">Standard View</span></button>
-        <div class="dBox" id="vBox" style="bottom:38px;left:-180px;width:338px">
+        <div class="dBox" id="vBox" style="position:fixed;width:338px">
          <div class="dSearch"><div><svg width="15" height="15"><use href="#icSearch"/></svg><input id="vQ" placeholder="Search" oninput="renderViews()"></div></div>
          <div class="dList" id="vList"></div></div></div>
        <button class="cvBtn" title="Design your page without Coding" onclick="openBar()"><svg width="17" height="16"><use href="#cvMark"/></svg></button>
@@ -437,7 +530,7 @@ svg{flex-shrink:0}
       <button class="clip" title="Attach" onclick="attach('pF')"><svg width="17" height="17"><use href="#icClip"/></svg></button>
       <button class="send" id="pS" onclick="submit('p')"><svg width="18" height="18"><use href="#icUp"/></svg></button>
       <span class="sep"></span>
-      <button class="hBtn min" title="Minimize" onclick="minimizeBar()"><svg width="16" height="16"><use href="#icMin"/></svg></button>
+      <button class="hBtn min" title="Close" aria-label="Close" onclick="closeBar()"><svg width="12" height="12"><use href="#icX"/></svg></button>
      </div>
      <div class="files" id="pF" style="width:100%"></div>
     </div>
@@ -470,8 +563,7 @@ svg{flex-shrink:0}
  </section>
 </div>
 
-<div class="sBar"><div class="l"><div>📌<span>My Pins</span></div><div>💬<span>Chats</span></div><div>👥<span>Contacts</span></div></div>
- <div class="r"><div>⌘</div><div>📣</div><div>🏆</div><div>🗒</div><div><svg width="18" height="14"><use href="#zia"/></svg></div><div>⏰</div><div>↺</div><div>♿</div><div class="help">? Help</div></div></div>
+<div class="sBar"><button class="wTab" onclick="wmsPick(this)"><span class="ic"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 11.334V14.6673" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.99992 7.17398C5.99979 7.42204 5.93046 7.66514 5.79973 7.87595C5.669 8.08677 5.48206 8.25693 5.25992 8.36732L4.07325 8.96732C3.85111 9.0777 3.66417 9.24787 3.53344 9.45868C3.40271 9.66949 3.33338 9.9126 3.33325 10.1607V10.6673C3.33325 10.8441 3.40349 11.0137 3.52851 11.1387C3.65354 11.2637 3.82311 11.334 3.99992 11.334H11.9999C12.1767 11.334 12.3463 11.2637 12.4713 11.1387C12.5963 11.0137 12.6666 10.8441 12.6666 10.6673V10.1607C12.6665 9.9126 12.5971 9.66949 12.4664 9.45868C12.3357 9.24787 12.1487 9.0777 11.9266 8.96732L10.7399 8.36732C10.5178 8.25693 10.3308 8.08677 10.2001 7.87595C10.0694 7.66514 10 7.42204 9.99992 7.17398V4.66732C9.99992 4.49051 10.0702 4.32094 10.1952 4.19591C10.3202 4.07089 10.4898 4.00065 10.6666 4.00065C11.0202 4.00065 11.3593 3.86018 11.6094 3.61013C11.8594 3.36008 11.9999 3.02094 11.9999 2.66732C11.9999 2.3137 11.8594 1.97456 11.6094 1.72451C11.3593 1.47446 11.0202 1.33398 10.6666 1.33398H5.33325C4.97963 1.33398 4.64049 1.47446 4.39044 1.72451C4.14039 1.97456 3.99992 2.3137 3.99992 2.66732C3.99992 3.02094 4.14039 3.36008 4.39044 3.61013C4.64049 3.86018 4.97963 4.00065 5.33325 4.00065C5.51006 4.00065 5.67963 4.07089 5.80466 4.19591C5.92968 4.32094 5.99992 4.49051 5.99992 4.66732V7.17398Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>My Pins</button><button class="wTab" onclick="wmsPick(this)"><span class="ic"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M9.91675 1.1665H4.08341C2.47341 1.1665 1.16675 2.46734 1.16675 4.0715V7.55984V8.14317C1.16675 9.74734 2.47341 11.0482 4.08341 11.0482H4.95841C5.11591 11.0482 5.32591 11.1532 5.42508 11.2815L6.30008 12.4423C6.68508 12.9557 7.31508 12.9557 7.70008 12.4423L8.57508 11.2815C8.68591 11.1357 8.86091 11.0482 9.04175 11.0482H9.91675C11.5267 11.0482 12.8334 9.74734 12.8334 8.14317V4.0715C12.8334 2.46734 11.5267 1.1665 9.91675 1.1665ZM4.66675 6.99984C4.34008 6.99984 4.08341 6.73734 4.08341 6.4165C4.08341 6.09567 4.34591 5.83317 4.66675 5.83317C4.98758 5.83317 5.25008 6.09567 5.25008 6.4165C5.25008 6.73734 4.99341 6.99984 4.66675 6.99984ZM7.00008 6.99984C6.67341 6.99984 6.41675 6.73734 6.41675 6.4165C6.41675 6.09567 6.67925 5.83317 7.00008 5.83317C7.32091 5.83317 7.58341 6.09567 7.58341 6.4165C7.58341 6.73734 7.32675 6.99984 7.00008 6.99984ZM9.33341 6.99984C9.00675 6.99984 8.75008 6.73734 8.75008 6.4165C8.75008 6.09567 9.01258 5.83317 9.33341 5.83317C9.65425 5.83317 9.91675 6.09567 9.91675 6.4165C9.91675 6.73734 9.66008 6.99984 9.33341 6.99984Z" fill="currentColor"/></svg><span class=wDot></span></span>Chats</button><button class="wTab" onclick="wmsPick(this)"><span class="ic"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M4.22052 1.75L2.98523 12.25M11.0148 1.75L9.77954 12.25M12.25 4.22061L1.75 2.98532M12.25 11.0147L1.75 9.77945" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Channels</button><button class="wTab" onclick="wmsPick(this)"><span class="ic"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3.41225 0.75C1.94205 0.75 0.75 1.97658 0.75 3.48935V7.23041C0.75 8.60009 1.74338 9.76533 3.05464 9.92888C3.39238 9.96976 3.65066 10.2764 3.65066 10.6239V12.75L6.39238 10.2968C6.65066 10.072 6.98841 9.92888 7.32616 9.92888H10.0877C11.5579 9.92888 12.75 8.7023 12.75 7.18952V3.48935C12.75 1.97658 11.5579 0.75 10.0877 0.75H3.41225Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Threads</button><button class="wTab" onclick="wmsPick(this)"><span class="ic"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M5.25008 1.1665C3.72175 1.1665 2.47925 2.409 2.47925 3.93734C2.47925 5.4365 3.65175 6.64984 5.18008 6.70234C5.22675 6.6965 5.27341 6.6965 5.30841 6.70234C5.32008 6.70234 5.32591 6.70234 5.33758 6.70234C5.34341 6.70234 5.34341 6.70234 5.34925 6.70234C6.84258 6.64984 8.01508 5.4365 8.02091 3.93734C8.02091 2.409 6.77841 1.1665 5.25008 1.1665Z" fill="currentColor"/><path d="M8.21331 8.25418C6.58581 7.16918 3.93164 7.16918 2.29248 8.25418C1.55164 8.75001 1.14331 9.42085 1.14331 10.1383C1.14331 10.8558 1.55164 11.5208 2.28664 12.0108C3.10331 12.5592 4.17664 12.8333 5.24998 12.8333C6.32331 12.8333 7.39664 12.5592 8.21331 12.0108C8.94831 11.515 9.35664 10.85 9.35664 10.1267C9.35081 9.40918 8.94831 8.74418 8.21331 8.25418Z" fill="currentColor"/><path d="M11.6607 4.28156C11.754 5.41323 10.949 6.4049 9.83488 6.53906C9.82905 6.53906 9.82905 6.53906 9.82321 6.53906H9.80571C9.77071 6.53906 9.73571 6.53906 9.70655 6.55073C9.14071 6.5799 8.62155 6.39906 8.23071 6.06656C8.83155 5.5299 9.17571 4.7249 9.10571 3.8499C9.06488 3.3774 8.90155 2.94573 8.65655 2.57823C8.87821 2.4674 9.13488 2.3974 9.39738 2.37406C10.5407 2.2749 11.5615 3.12656 11.6607 4.28156Z" fill="currentColor"/><path d="M12.8276 9.67757C12.7809 10.2434 12.4192 10.7334 11.8126 11.0659C11.2292 11.3867 10.4942 11.5384 9.76506 11.5209C10.1851 11.1417 10.4301 10.6692 10.4767 10.1676C10.5351 9.44424 10.1909 8.75007 9.50256 8.1959C9.11172 7.88674 8.65672 7.64173 8.16089 7.4609C9.45006 7.08757 11.0717 7.3384 12.0692 8.1434C12.6059 8.57507 12.8801 9.11757 12.8276 9.67757Z" fill="currentColor"/></svg></span>People</button><span class="wDiv"></span><div class="wChat"><input placeholder="Here is your Smart chat (Ctrl+Space)" aria-label="Smart chat"></div><div class="wAct"><button class="wBtn" title="Announcements" onclick="wmsPick(this)"><svg width="16" height="16" viewBox="0 0 15 18" fill="none"><path d="M0.800049 7.91092C0.800049 9.56115 1.4556 11.1438 2.6225 12.3107C3.78939 13.4776 5.37204 14.1331 7.02227 14.1331C8.67251 14.1331 10.2552 13.4776 11.422 12.3107C12.5889 11.1438 13.2445 9.56115 13.2445 7.91092M7.02227 16.7998V15.022M7.02227 10.5776C5.54951 10.5776 4.3556 9.38368 4.3556 7.91092V3.46647C4.3556 1.99371 5.54951 0.799805 7.02227 0.799805C8.49503 0.799805 9.68894 1.99371 9.68894 3.46647V7.91092C9.68894 9.38368 8.49503 10.5776 7.02227 10.5776Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class=od></span></button><button class="wBtn" title="Motivator" onclick="wmsPick(this)"><svg width="16" height="16" viewBox="0 0 14 14" fill="none"><path d="M12.75 6V10C12.75 11.6569 11.4069 13 9.75 13H3.75C2.09315 13 0.75 11.6569 0.75 10V4C0.75 2.34315 2.09315 1 3.75 1H6.75H7.75M3.25 9L5.75 6L7.75 8L9.75 5.5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.25" cy="1.5" r="1.5" fill="#FA6400"/></svg></button><button class="wBtn" title="Zia" onclick="wmsPick(this)"><svg width="16" height="16" viewBox="0 0 17 13" fill="none"><circle cx="10" cy="1" r="1" fill="currentColor"/><path d="M0.969697 3.05264H3.98095C4.77327 3.05264 5.2509 3.93015 4.82075 4.59553L0.997431 10.5097C0.567284 11.1751 1.04491 12.0526 1.83723 12.0526H7.23644C7.5797 12.0526 7.89897 11.8766 8.08215 11.5863L12.2926 4.91343C12.7561 4.17898 13.8711 4.34376 14.1023 5.18087L15.4792 10.1668C15.6964 10.9533 14.9311 11.6548 14.1665 11.3702L7.01546 8.70877C6.40671 8.4822 6.17214 7.74445 6.53826 7.20792L8.72727 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="wBtn" title="Files" onclick="wmsPick(this)"><svg width="16" height="16" viewBox="0 0 13 15" fill="none"><path d="M3.22314 6.44531H5.52194M3.22314 9.74414H7.82074" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"/><path d="M10.4736 13.2889H2.0183C1.34187 13.2889 0.75 12.7037 0.75 12.035V2.83981V2.00389C0.75 1.33515 1.34187 0.75 2.0183 0.75H8.61347L11.7419 3.59215V12.035C11.8265 12.7037 11.2346 13.2889 10.4736 13.2889Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.78259 0.916992V3.75914H11.5729" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="wBtn" title="Recent Items" onclick="wmsPick(this)"><svg width="16" height="16" viewBox="0 0 16 15" fill="none"><path d="M7.9458 2.05518C11.1919 2.05522 13.8511 4.71434 13.8511 7.96045C13.851 11.2065 11.1919 13.8657 7.9458 13.8657C4.69969 13.8657 2.04057 11.2066 2.04053 7.96045C2.04053 4.71431 4.69966 2.05518 7.9458 2.05518Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.83655 9.06952H11.2733C11.6061 9.06952 11.8279 8.84768 11.8279 8.51492C11.8279 8.18216 11.6061 7.96032 11.2733 7.96032H7.94575V4.63272C7.94575 4.29996 7.72391 4.07812 7.39115 4.07812C7.05839 4.07812 6.83655 4.29996 6.83655 4.63272V9.06952Z" fill="currentColor"/><path d="M4.63168 0.634323C3.97974 0.0843072 3.00184 -0.135699 2.13259 0.0843071C0.611402 0.52432 -0.257847 1.95436 0.0681213 3.60441C0.176777 4.04442 0.39409 4.48443 0.828714 4.92444C1.48065 3.05439 2.89318 1.51435 4.63168 0.634323Z" fill="currentColor"/><path d="M11.3683 0.634323C12.0202 0.0843072 12.9981 -0.135699 13.8674 0.0843071C15.3886 0.52432 16.2578 1.95436 15.9318 3.60441C15.8232 4.04442 15.6059 4.48443 15.1713 4.92444C14.5193 3.05439 13.1068 1.51435 11.3683 0.634323Z" fill="currentColor"/></svg></button><button class="wBtn" title="Comments" onclick="wmsPick(this)"><svg width="16" height="16" viewBox="0 0 14 14" fill="none"><path d="M3.41225 0.75C1.94205 0.75 0.75 1.97658 0.75 3.48935V7.23041C0.75 8.60009 1.74338 9.76533 3.05464 9.92888C3.39238 9.96976 3.65066 10.2764 3.65066 10.6239V12.75L6.39238 10.2968C6.65066 10.072 6.98841 9.92888 7.32616 9.92888H10.0877C11.5579 9.92888 12.75 8.7023 12.75 7.18952V3.48935C12.75 1.97658 11.5579 0.75 10.0877 0.75H3.41225Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
 <!-- ===== Select Canvas ===== -->
 <div class="ov" id="gal">
@@ -486,9 +578,13 @@ svg{flex-shrink:0}
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="vTip" id="vTip" role="status"><div class="hd"><svg width="17" height="16"><use href="#cvMark"/></svg>Your new view is live</div><div class="msg"></div><div class="ft"><button class="ok" onclick="hideViewTip()">Got it</button></div></div>
 <div class="mockCtls"><label class="mockCtl"><input type="checkbox" id="fail"> Simulate “Could not generate”</label><label class="mockCtl"><input type="checkbox" id="limit"> Simulate “Canvas limit reached”</label><label class="mockCtl"><input type="checkbox" id="large"> Simulate “Page too large”</label></div>
 
 <script>
+/* shell: side menu selection + WMS bar toggles (visual only) */
+function smPick(b){document.querySelectorAll('.side .smI.on').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function wmsPick(b){const on=b.classList.contains('on');document.querySelectorAll('.sBar .on').forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on')}
 const $=id=>document.getElementById(id);
 const PROMPTS={
  'Describe the page':'',
@@ -507,13 +603,21 @@ function renderModels(){const typ=(MODELS.find(m=>m[0]==model)||[])[1];
  document.querySelectorAll('.mLbl').forEach(l=>l.textContent=model);
  document.querySelectorAll('.mIco').forEach(i=>{i.innerHTML=ico(typ);i.style.display=typ?'':'none'})}
 function pick(v){model=v;renderModels();closeDd()}
-function tog(id,btn){const b=$(id),o=b.classList.contains('open');closeDd();if(!o){b.classList.add('open');if(btn)btn.classList.add('open');if(id=='vBox'){$('vQ').value='';renderViews();setTimeout(()=>$('vQ').focus(),0)}}}
+/* view menu opens upward from the footer; fixed positioning keeps the footer's overflow:hidden from clipping it */
+function placeVBox(){const r=$('vSel').getBoundingClientRect(),b=$('vBox'),w=338;
+ b.style.bottom=(innerHeight-r.top+6)+'px';b.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+'px'}
+window.addEventListener('resize',()=>{if($('vBox').classList.contains('open'))placeVBox()});
+function tog(id,btn){if(id=='vBox')hideViewTip();const b=$(id),o=b.classList.contains('open');closeDd();if(!o){b.classList.add('open');if(btn)btn.classList.add('open');if(id=='vBox'){placeVBox();$('vQ').value='';renderViews();setTimeout(()=>$('vQ').focus(),0)}}}
 function closeDd(){document.querySelectorAll('.dBox').forEach(b=>b.classList.remove('open'));document.querySelectorAll('.mSel').forEach(b=>b.classList.remove('open'))}
 document.addEventListener('mousedown',e=>{if(!e.target.closest('.dd')&&!e.target.closest('.split'))closeDd()});
 function renderChips(){$('chips').innerHTML=Object.keys(PROMPTS).map(k=>`<button class="chip" onclick="chip('${k}')">${k}</button>`).join('')}
 function chip(k){const t=$('pT');t.value=PROMPTS[k];style={'Dark workspace':'dark','Minimal paper':'paper','Pipeline view':'pipe'}[k]||'kpi';t.focus();sync()}
 function sync(){const t=$('pT');t.style.height='36px';t.style.height=Math.min(t.scrollHeight,126)+'px';$('pS').classList.toggle('on',!!t.value.trim())}
-function attach(id){const src=id=='pF'?'p':'c';if($('large').checked){showErr(src,'size');return}hideErr(src,'size');const f=['reference-layout.png','brand-guide.pdf','screenshot.png'][Math.floor(Math.random()*3)];$(id).insertAdjacentHTML('beforeend',`<span class="file"><svg width="12" height="12"><use href="#icClip"/></svg>${f}<b onclick="this.parentNode.remove()">✕</b></span>`)}
+function attach(id){const src=id=='pF'?'p':'c';if($('large').checked){showErr(src,'size');return}hideErr(src,'size');const f=['reference-layout.png','brand-guide.pdf','screenshot.png'][Math.floor(Math.random()*3)];$(id).insertAdjacentHTML('beforeend',fileChip(f))}
+const FILE_IC={img:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="11" rx="2"/><circle cx="5.8" cy="6.2" r="1.1"/><path d="M2.5 12l3.6-3.4 2.4 2.2 2.2-1.9 3 2.9"/></svg>',
+ doc:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 1.8h5l3.2 3.2V13a1.2 1.2 0 0 1-1.2 1.2H4A1.2 1.2 0 0 1 2.8 13V3A1.2 1.2 0 0 1 4 1.8z"/><path d="M9 1.8V5h3.2M5.5 8.5h5M5.5 11h3.5"/></svg>'};
+function fileChip(f){const ic=/\.(png|jpe?g|gif|webp|svg)$/i.test(f)?FILE_IC.img:FILE_IC.doc;
+ return `<span class="file" data-name="${esc(f)}" title="${esc(f)}"><span class="fIc">${ic}</span><span class="fN">${esc(f)}</span><button class="fX" title="Remove" aria-label="Remove ${esc(f)}" onclick="this.parentNode.remove()"><svg width="10" height="10"><use href="#icX"/></svg></button></span>`}
 function openBar(){if($('cvChat').classList.contains('open'))return;if($('cvPill').classList.contains('open')){restore();return}$('cvBar').classList.add('open');$('toTop').style.display='none';$('pT').focus()}
 function closeBar(){$('cvBar').classList.remove('open');$('toTop').style.display=''}
 function openChat(){$('cvChat').classList.add('open');$('cvPill').classList.remove('open');$('toTop').style.display='none'}
@@ -563,28 +667,43 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function submit(src){const t=src=='p'?$('pT'):$('cT');const v=t.value.trim();if(!v||busy)return;
  if($('limit').checked){showErr(src);return}
  hideErr('p');hideErr('c');
- const fl=$(src=='p'?'pF':'cF');const files=[...fl.querySelectorAll('.file')].map(f=>f.textContent.replace('✕','')).join(', ');fl.innerHTML='';t.value='';
- if(src=='p'){closeBar();sync();openChat()}else{const l=v.toLowerCase();style=/dark/.test(l)?'dark':/paper|minimal/.test(l)?'paper':/pipeline|stage/.test(l)?'pipe':style}
+ const fl=$(src=='p'?'pF':'cF');const files=[...fl.querySelectorAll('.file')].map(f=>f.dataset.name).join(', ');fl.innerHTML='';t.value='';
+ if(src=='p'){closeBar();sync();if(!docked)dock();openChat()}else{const l=v.toLowerCase();style=/dark/.test(l)?'dark':/paper|minimal/.test(l)?'paper':/pipeline|stage/.test(l)?'pipe':style}
  last=v;msg('mU','<div>'+esc(v)+(files?'\n\n📎 '+esc(files):'')+'</div>');run()}
-function run(){busy=true;$('cAct').innerHTML='<button class="stopB" title="Stop" onclick="stop()"><svg width="10" height="10"><rect width="10" height="10" rx="1.5" fill="#fff"/></svg></button>';
+function run(){busy=true;document.body.classList.add('aiBusy');$('cAct').innerHTML='<button class="stopB" title="Stop" onclick="stop()"><svg width="10" height="10"><rect width="10" height="10" rx="1.5" fill="#fff"/></svg></button>';
  const st=msg('mStep','<i></i><span>Reading your request</span>');let a;const S=t=>{st.querySelector('span').textContent=t;$('msgs').appendChild(st);$('msgs').scrollTop=1e6};
  [[1600,()=>{a=msg('mA','<div>The page will bring the contact’s identity, reach details, and active work into a clearer daily workspace.</div>');S('Planning the page')}],
   [4200,()=>{a.firstChild.textContent+='\n\nThe contact workspace will foreground identity, reach details, and the work currently in motion.'}],
   [6000,()=>{a.firstChild.textContent+=style=='kpi'?'\n\nThe KPI strip uses open deal value, open activities, notes and days since last touch. Every field group and related list will share the same bordered card surface.':'\n\nEvery field group and related list will share the same card surface.';S('Designing the page, part 1')}],
   [7600,()=>S('Designing the page, part 2')],[9200,()=>S('Designing the page, part 3')],[10600,()=>{st.remove();done()}]
  ].forEach(([t,f])=>timers.push(setTimeout(f,t)))}
-function idle(){busy=false;$('cAct').innerHTML='<button class="send lg on" onclick="submit(\'c\')"><svg width="18" height="18"><use href="#icUp"/></svg></button>'}
+function idle(){busy=false;document.body.classList.remove('aiBusy');$('cAct').innerHTML='<button class="send lg on" onclick="submit(\'c\')"><svg width="18" height="18"><use href="#icUp"/></svg></button>'}
 function stop(silent){if(!busy)return;timers.forEach(clearTimeout);timers=[];document.querySelectorAll('#msgs .mStep').forEach(s=>s.remove());if(!silent)msg('mA','<div>Stopped. Tell me what to change and I’ll start again.</div>');idle()}
 function done(){idle();
  if($('fail').checked){msg('mA','<div>The design could not be saved - Problem occurred internally.</div>');msg('mRes','<span class="badge">Could not generate</span><p>The design could not be generated.</p><button class="bS" onclick="retry(this)">Retry</button>');return}
  n++;const name={kpi:'Contact KPI workspace',dark:'Dark contact workspace',paper:'Contact paper overview',pipe:'Contact pipeline view'}[style]+(n>1?' '+n:'');
- views.splice(1,0,name);setView(name);
+ views.splice(1,0,name);deletable.add(name);setView(name);setTimeout(()=>showViewTip(name),500);
  msg('mA','<div>Done — the page is saved as a new record detail page view and applied to this record.</div>');
  msg('mRes',`<span class="badge ok">Applied · ${esc(name)}</span><div class="thumb">${mini(style)}</div><p>Keep refining here, or open it in the Canvas builder.</p><div style="display:flex;gap:8px"><button class="bS" onclick="toast('Opening in Canvas builder…')">Open in builder</button><button class="bS" onclick="setView('Standard View')">Revert to Standard View</button></div>`)}
 function mini(s){const bg=s=='dark'?'rgb(30,39,64)':s=='paper'?'#fff':'linear-gradient(110deg,rgb(18,77,195),rgb(87,103,246),rgb(161,29,255))';return `<div style="height:28px;background:${bg};border-bottom:1px solid var(--line)"></div><div style="display:flex;gap:5px;padding:6px">${'<div style="flex:1;height:16px;border-radius:3px;background:rgb(238,241,249)"></div>'.repeat(4)}</div><div style="display:flex;gap:5px;padding:0 6px"><div style="width:30%;height:34px;border-radius:3px;background:rgb(238,241,249)"></div><div style="flex:1;height:34px;border-radius:3px;background:rgb(238,241,249)"></div></div>`}
 function retry(b){b.closest('.mRes').remove();msg('mU','<div>'+esc(last)+'</div>');run()}
-function renderViews(){const q=($('vQ').value||'').toLowerCase();$('vList').innerHTML=views.filter(v=>v.toLowerCase().includes(q)).map(v=>`<div class="dI ${v==cur?'sel':''}" title="${esc(v)}" onclick="setView(this.title)">${esc(v)}</div>`).join('')||'<div class="dI" style="color:var(--mut);cursor:default">No results</div>'}
-function setView(v){cur=v;$('vLbl').textContent=v;closeDd();const std=v=='Standard View';$('std').style.display=std?'':'none';$('gen').classList.toggle('on',!std);
+/* first-time tip: tells the user the AI view is now applied and where to switch views */
+let tipSeen=false;
+function showViewTip(name){if(tipSeen)return;tipSeen=true;const t=$('vTip');
+ t.querySelector('.msg').innerHTML=`Canvas AI saved this design as <b>${esc(name)}</b> and applied it to this record for now. You can switch back to Standard View or any other view from this menu anytime.`;
+ t.classList.add('on');$('vSel').classList.add('tipRing');placeViewTip()}
+function placeViewTip(){const t=$('vTip');if(!t.classList.contains('on'))return;const r=$('vSel').getBoundingClientRect(),w=300;
+ const left=Math.max(8,Math.min(r.right-w,innerWidth-w-8));t.style.left=left+'px';t.style.bottom=(innerHeight-r.top+12)+'px';
+ t.style.setProperty('--arr',Math.max(14,Math.min(w-26,left+w-(r.left+r.width/2)-6))+'px')}
+function hideViewTip(){$('vTip').classList.remove('on');$('vSel').classList.remove('tipRing')}
+window.addEventListener('resize',placeViewTip);new ResizeObserver(placeViewTip).observe($('page'));
+const BIN='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h11M6.2 4V2.6h3.6V4M4 4l.7 9.2c.1.7.6 1.2 1.3 1.2h4c.7 0 1.2-.5 1.3-1.2L12 4M6.8 7v4.4M9.2 7v4.4"/></svg>';
+/* views that show the hover delete bin: these two saved views plus every view Canvas AI creates */
+const deletable=new Set(['Client property workspace','Contact dossier overview']);
+function renderViews(){const q=($('vQ').value||'').toLowerCase();$('vList').innerHTML=views.filter(v=>v.toLowerCase().includes(q)).map(v=>{const del=deletable.has(v);
+ return `<div class="dI ${v==cur?'sel':''} ${del?'canDel':''}" title="${esc(v)}" onclick="setView(this.title)">${esc(v)}${del?`<button class="dDel" title="Delete view" aria-label="Delete ${esc(v)}" onclick="event.stopPropagation();delView(this.parentNode.title)">${BIN}</button>`:''}</div>`}).join('')||'<div class="dI" style="color:var(--mut);cursor:default">No results</div>'}
+function delView(v){const i=views.indexOf(v);if(i<0)return;views.splice(i,1);deletable.delete(v);if(cur==v)setView('Standard View');renderViews();toast(`“${v}” deleted`)}
+function setView(v){cur=v;$('vLbl').textContent=v;closeDd();const std=v=='Standard View';$('std').style.display=std?'':'none';$('gen').classList.toggle('on',!std);$('page').classList.toggle('custom',!std);
  $('dv').classList.remove('themeDark','themePaper');if(!std){const s=/dark|terminal|ocean/i.test(v)?'dark':/paper|classic|warm|dossier/i.test(v)?'paper':/pipeline/i.test(v)?'pipe':'kpi';if(s=='dark')$('dv').classList.add('themeDark');if(s=='paper')$('dv').classList.add('themePaper');$('gen').innerHTML=gen(s)}$('scroll').scrollTop=0}
 function gen(s){
  const kp=`<div class="kpis"><div class="kpi"><small>Open deal value</small><div>$45,000.00</div></div><div class="kpi acc"><small>Open activities</small><div>2</div></div><div class="kpi"><small>Notes</small><div>2</div></div><div class="kpi"><small>Last touch</small><div>11 days</div></div></div>`;
