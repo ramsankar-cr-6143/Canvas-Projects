@@ -146,6 +146,16 @@ svg{flex-shrink:0}
 .vSel:after{content:"";border:4px solid transparent;border-top:5px solid var(--mut);margin-top:5px}
 .cvBtn{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--btnBd);border-radius:6px;background:linear-gradient(#fff,rgb(241,240,247))}
 .cvBtn:hover{border-color:rgb(180,186,214)}
+/* gradient loader around the Cv icon while Canvas AI works with the chat closed */
+.cvBtn{position:relative}
+.cvBtn.working:before{content:"";position:absolute;inset:-4px;border-radius:9px;padding:2px;background:conic-gradient(from var(--aiA),#2F7EFE,#A11DFF,#FF1F80,#FF8A3D,#1BCC6E,#2F7EFE);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:aiSpin 1.2s linear infinite;pointer-events:none}
+.cvBtn.working{box-shadow:0 0 12px rgba(161,29,255,.28)}
+@media (prefers-reduced-motion:reduce){.cvBtn.working:before{animation-duration:4s}}
+/* green tick on the Cv icon when Canvas AI finishes while the chat is closed (auto-hides after 3s) */
+.cvTick{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:rgb(26,173,98);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(26,173,98,.35);pointer-events:none;animation:tickIn .28s cubic-bezier(.34,1.56,.64,1)}
+.cvTick.out{animation:tickOut .25s ease-in forwards}
+@keyframes tickIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tickOut{to{transform:scale(.4);opacity:0}}
 .toTop{position:absolute;right:28px;bottom:76px;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid rgb(197,196,211);display:grid;place-items:center;color:var(--mut)}
 
 /* ===== WMS bottom bar (CRM Design System: WMSBar, 28px, full width) ===== */
@@ -180,6 +190,14 @@ svg{flex-shrink:0}
 .dI.sel:before{content:"";position:absolute;left:9px;top:12px;width:8px;height:4px;border-left:1.6px solid var(--txt);border-bottom:1.6px solid var(--txt);transform:rotate(-45deg)}
 .dI.cta{color:var(--pri)}
 .dI.canDel{padding-right:40px}
+/* empty chat welcome (shown when the chat opens with no messages) */
+.cEmpty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 12px 8px;animation:genIn .3s ease-out}
+.cEmpty .mk{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(214,196,250,.55),rgba(250,206,232,.55));margin-bottom:14px}
+.cEmpty h3{margin:0 0 6px;font-family:var(--fs);font-weight:600;font-size:16px;color:rgb(22,22,40)}
+.cEmpty p{margin:0 0 18px;font-size:13px;line-height:19px;color:var(--mut);max-width:280px}
+.cEmpty .chips{gap:8px}
+.cEmpty .chip{height:34px;padding:0 12px;font-size:13px}
+
 /* first-time coachmark above the view switcher - light, frosted Canvas AI style */
 .vTip{position:fixed;z-index:400;width:300px;padding:16px 16px 14px;border-radius:16px;font-size:13px;line-height:19px;color:rgb(88,94,118);display:none;animation:tipIn .25s ease-out;
  background:radial-gradient(120% 80% at 0% 0%,rgba(214,196,250,.45),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(250,206,232,.45),transparent 60%),radial-gradient(70% 60% at 100% 0%,rgba(206,224,252,.4),transparent 60%),#fff;
@@ -255,16 +273,24 @@ svg{flex-shrink:0}
 .hBtn:hover{background:rgb(241,243,248)}
 .hBtn.min{width:28px;height:28px}
 /* chat panel */
-.cvChat{position:absolute;top:40px;right:22px;width:402px;height:562px;display:none;flex-direction:column;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:10px;box-shadow:rgba(16,27,59,.18) 0 18px 48px;overflow:hidden;z-index:100;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.cvChat{position:absolute;top:40px;right:22px;width:402px;height:562px;display:none;flex-direction:column;background:rgb(252,252,254);border:1px solid #fff;border-radius:14px;box-shadow:rgba(150,130,210,.3) 0 0 0 .5px,rgba(98,64,180,.14) 0 18px 48px,rgba(16,27,59,.06) 0 2px 6px;overflow:hidden;z-index:100}
 .cvChat.open{display:flex}
-.cvChat.docked{position:relative;top:auto;right:auto;width:380px;height:auto;flex-shrink:0;border-radius:0;border-width:0 0 0 1px;box-shadow:none;background:#fff;backdrop-filter:none}
+/* decorative wash + dot texture: shown only on the empty welcome screen, hidden once the conversation starts */
+.cvChat{isolation:isolate}
+.cvChat:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 0% 0%,rgba(252,222,236,.5),transparent 70%),radial-gradient(60% 40% at 100% 55%,rgba(226,222,252,.4),transparent 70%),radial-gradient(55% 35% at 100% 100%,rgba(214,230,252,.36),transparent 70%),radial-gradient(rgba(110,100,170,.055) 1px,transparent 1.3px) 0 0/14px 14px;transition:opacity .4s ease}
+.cvChat:not(.fresh):before{opacity:0}
+.cvChat.docked{position:relative;top:auto;right:auto;width:380px;height:auto;flex-shrink:0;border-radius:0;border-width:0 0 0 1px;box-shadow:none;border-color:var(--line)}
 .cvChat .rz{position:absolute;width:22px;height:22px;z-index:9}
+.cvChat .rz.e{width:auto;height:auto;z-index:8}
+.cvChat .rz[data-e="n"]{top:0;left:22px;right:22px;height:6px;cursor:ns-resize}
+.cvChat .rz[data-e="s"]{bottom:0;left:22px;right:22px;height:6px;cursor:ns-resize}
+.cvChat .rz[data-e="w"]{left:0;top:22px;bottom:22px;width:6px;cursor:ew-resize}
+.cvChat .rz[data-e="e"]{right:0;top:22px;bottom:22px;width:6px;cursor:ew-resize}
+.cvChat.resizing{user-select:none;transition:none}
 .cvChat.docked .rz{display:none}
-.cHead{display:flex;align-items:center;gap:10px;height:49px;padding:0 12px 0 16px;border-bottom:1px solid var(--line2);flex:0 0 auto;cursor:grab}
+.cHead{display:flex;align-items:center;gap:10px;height:49px;padding:0 12px 0 16px;border-bottom:1px solid rgba(225,222,240,.7);flex:0 0 auto;cursor:grab}
 .cHead .t{flex:1;font-size:15px;font-weight:600}
-.cHead:hover{background:rgba(241,243,248,.55)}
 .cvChat.docked .cHead{cursor:default}
-.cvChat.docked .cHead:hover{background:none}
 .cvChat.dragging{box-shadow:rgba(16,27,59,.26) 0 24px 60px;user-select:none}
 .cvChat.dragging .cHead{cursor:grabbing}
 .snapLine{position:absolute;right:0;width:4px;border-radius:4px 0 0 4px;background:#2F7EFE;box-shadow:0 0 0 4px rgba(47,126,254,.18),0 0 24px rgba(47,126,254,.55);opacity:0;transform:scaleY(.6);transition:opacity .15s,transform .2s;pointer-events:none;z-index:99}
@@ -284,7 +310,7 @@ svg{flex-shrink:0}
 .mRes p{margin:0 0 14px;font-size:12.5px;line-height:18px;color:var(--mut)}
 .mRes .bS{height:30px;font-size:13px;font-weight:500;padding:0 14px}
 .thumb{height:96px;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:#fff;margin-bottom:10px}
-.cIn{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--line2)}
+.cIn{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid rgba(225,222,240,.7)}
 .cIn textarea{display:block;width:100%;height:76px;padding:12px 14px;font:inherit;font-size:14px;line-height:20px;border:1px solid rgb(172,158,236);border-radius:12px;resize:none;outline:0;background:#fff;color:var(--txt)}
 .cIn textarea:focus{border:2px solid transparent;padding:11px 13px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,rgb(240,170,140),rgb(232,82,200) 28%,rgb(140,40,232) 55%,rgb(76,28,240) 70%,rgb(214,72,226)) border-box}
 .cIn textarea::placeholder{color:var(--lite)}
@@ -507,8 +533,8 @@ body.aiBusy .aiGlow{opacity:1}
         <div class="dBox" id="vBox" style="position:fixed;width:338px">
          <div class="dSearch"><div><svg width="15" height="15"><use href="#icSearch"/></svg><input id="vQ" placeholder="Search" oninput="renderViews()"></div></div>
          <div class="dList" id="vList"></div></div></div>
-       <button class="cvBtn" title="Design your page without Coding" onclick="openBar()"><svg width="17" height="16"><use href="#cvMark"/></svg></button>
        <button class="bS" onclick="openGal()">Create a custom record page</button>
+       <button class="cvBtn" title="Design your page without Coding" onclick="openBar()"><svg width="17" height="16"><use href="#cvMark"/></svg></button>
       </div>
      </div>
     </div>
@@ -540,11 +566,11 @@ body.aiBusy .aiGlow{opacity:1}
 
   <!-- ===== Canvas AI chat panel ===== -->
   <div class="cvChat" id="cvChat">
-   <span class="rz" style="left:0;top:0;cursor:nwse-resize"></span><span class="rz" style="right:0;top:0;cursor:nesw-resize"></span><span class="rz" style="left:0;bottom:0;cursor:nesw-resize"></span><span class="rz" style="right:0;bottom:0;cursor:nwse-resize"></span>
+   <span class="rz e" data-e="n"></span><span class="rz e" data-e="s"></span><span class="rz e" data-e="w"></span><span class="rz e" data-e="e"></span><span class="rz" data-e="nw" style="left:0;top:0;cursor:nwse-resize"></span><span class="rz" data-e="ne" style="right:0;top:0;cursor:nesw-resize"></span><span class="rz" data-e="sw" style="left:0;bottom:0;cursor:nesw-resize"></span><span class="rz" data-e="se" style="right:0;bottom:0;cursor:nwse-resize"></span>
    <div class="cHead"><svg width="17" height="16"><use href="#cvMark"/></svg><span class="t">Canvas AI</span>
     <button class="hBtn" title="New chat" onclick="newChat()"><svg width="15" height="15"><use href="#icPlus"/></svg></button>
     <button class="hBtn" id="dockB" title="Dock to right" onclick="toggleDock()"><svg width="15" height="15"><use id="dockIc" href="#icDock"/></svg></button>
-    <button class="hBtn min" title="Minimize" onclick="minimize()"><svg width="15" height="15"><use href="#icMin"/></svg></button></div>
+    <button class="hBtn min" title="Close" aria-label="Close" onclick="closeChat()"><svg width="12" height="12"><use href="#icX"/></svg></button></div>
    <div class="cMsgs" id="msgs"></div>
    <div class="cIn">
     <div class="cvErrs" id="cErr"></div>
@@ -623,17 +649,49 @@ const FILE_IC={img:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" 
  doc:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 1.8h5l3.2 3.2V13a1.2 1.2 0 0 1-1.2 1.2H4A1.2 1.2 0 0 1 2.8 13V3A1.2 1.2 0 0 1 4 1.8z"/><path d="M9 1.8V5h3.2M5.5 8.5h5M5.5 11h3.5"/></svg>'};
 function fileChip(f){const ic=/\.(png|jpe?g|gif|webp|svg)$/i.test(f)?FILE_IC.img:FILE_IC.doc;
  return `<span class="file" data-name="${esc(f)}" title="${esc(f)}"><span class="fIc">${ic}</span><span class="fN">${esc(f)}</span><button class="fX" title="Remove" aria-label="Remove ${esc(f)}" onclick="this.parentNode.remove()"><svg width="10" height="10"><use href="#icX"/></svg></button></span>`}
-function openBar(){if($('cvChat').classList.contains('open'))return;if($('cvPill').classList.contains('open')){restore();return}$('cvBar').classList.add('open');$('toTop').style.display='none';$('pT').focus()}
+/* Cv icon opens the chat as a floating (detached) panel just above the Cv button; the user can dock it from the header */
+function openBar(){if($('cvChat').classList.contains('open'))return;if($('cvPill').classList.contains('open')){pillFrom='chat';restore();return}
+ const c=$('cvChat');openChat();showEmpty();
+ if(!docked&&!floatPos){const m=$('main').getBoundingClientRect(),r=document.querySelector('.cvBtn').getBoundingClientRect();
+  const x=Math.max(8,Math.min(r.right-m.left-c.offsetWidth,m.width-c.offsetWidth-8)),y=Math.max(8,r.top-m.top-c.offsetHeight-12);
+  c.style.left=x+'px';c.style.top=y+'px';c.style.right='auto'}
+ setTimeout(()=>$('cT').focus(),0)}
+function showEmpty(){if($('msgs').children.length)return;$('cvChat').classList.add('fresh');
+ $('msgs').innerHTML=`<div class="cEmpty"><div class="mk"><svg width="22" height="21"><use href="#cvMark"/></svg></div><h3>Design this record page</h3><p>Describe the layout you want, or start from one of these ideas.</p><div class="chips">${Object.keys(PROMPTS).map(k=>`<button class="chip" onclick="chatChip('${k}')">${k}</button>`).join('')}</div></div>`}
+function chatChip(k){const t=$('cT');t.value=PROMPTS[k];style={'Dark workspace':'dark','Minimal paper':'paper','Pipeline view':'pipe'}[k]||'kpi';t.focus()}
 function closeBar(){$('cvBar').classList.remove('open');$('toTop').style.display=''}
-function openChat(){$('cvChat').classList.add('open');$('cvPill').classList.remove('open');$('toTop').style.display='none'}
+function openChat(){$('cvChat').classList.add('open');cvLoader();$('cvPill').classList.remove('open');$('toTop').style.display='none'}
 let pillFrom='chat';
 function minimizeBar(){$('cvBar').classList.remove('open');pillFrom='bar';$('cvPill').classList.add('open');$('toTop').style.display='none'}
 function minimize(){if(docked)undock();$('cvChat').classList.remove('open');pillFrom='chat';$('cvPill').classList.add('open')}
 function restore(){$('cvPill').classList.remove('open');if(pillFrom==='bar'){$('cvBar').classList.add('open');$('toTop').style.display='none';$('pT').focus()}else openChat()}
 function closeAll(){stop(true);$('cvPill').classList.remove('open');$('cvBar').classList.remove('open');$('cvChat').classList.remove('open');if(docked)undock();$('toTop').style.display=''}
+/* header close: hides the panel (docked or floating); the conversation is kept and comes back when the Cv icon is clicked */
+function cvLoader(){const on=busy&&!$('cvChat').classList.contains('open'),b=document.querySelector('.cvBtn');b.classList.toggle('working',on);b.title=on?'Canvas AI is working… click to view':'Design your page without Coding'}
+function cvTick(){const b=document.querySelector('.cvBtn');b.querySelectorAll('.cvTick').forEach(t=>t.remove());
+ b.insertAdjacentHTML('beforeend','<span class="cvTick" aria-label="Done"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 5.3 4.1 7.4 8 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>');
+ const t=b.lastElementChild;setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),260)},3000)}
+function closeChat(){if(docked)undock();$('cvChat').classList.remove('open');cvLoader();$('toTop').style.display=''}
 function toggleDock(){docked?undock():dock()}
+/* resize the floating chat from any edge or corner (min 340x420, kept inside the page) */
+(function(){const c=$('cvChat'),MINW=340,MINH=420;
+ c.querySelectorAll('.rz').forEach(h=>{let sx,sy,st,ed;
+  h.addEventListener('pointerdown',e=>{if(docked||e.button!==0)return;e.preventDefault();e.stopPropagation();
+   const r=c.getBoundingClientRect(),pr=c.offsetParent.getBoundingClientRect();
+   st={l:r.left-pr.left,t:r.top-pr.top,w:r.width,h:r.height,pw:pr.width,ph:pr.height};sx=e.clientX;sy=e.clientY;ed=h.dataset.e;
+   c.style.left=st.l+'px';c.style.top=st.t+'px';c.style.right='auto';c.style.width=st.w+'px';c.style.height=st.h+'px';
+   h.setPointerCapture(e.pointerId);c.classList.add('resizing')});
+  h.addEventListener('pointermove',e=>{if(!c.classList.contains('resizing')||!st)return;const dx=e.clientX-sx,dy=e.clientY-sy;let{l,t,w,h:hh}=st;
+   if(ed.includes('e'))w=Math.min(Math.max(MINW,st.w+dx),st.pw-st.l);
+   if(ed.includes('s'))hh=Math.min(Math.max(MINH,st.h+dy),st.ph-st.t);
+   if(ed.includes('w')){w=Math.min(Math.max(MINW,st.w-dx),st.l+st.w);l=st.l+st.w-w}
+   if(ed.includes('n')){hh=Math.min(Math.max(MINH,st.h-dy),st.t+st.h);t=st.t+st.h-hh}
+   Object.assign(c.style,{left:l+'px',top:t+'px',width:w+'px',height:hh+'px'})});
+  const end=()=>{if(!st)return;st=null;c.classList.remove('resizing');floatPos={left:c.style.left,top:c.style.top}};
+  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)})})();
+
 /* drag the floating chat window by its header */
-let floatPos=null;
+let floatPos=null,floatSize=null;
 (function(){const c=$('cvChat'),h=c.querySelector('.cHead'),m=$('main'),line=document.createElement('div');let sx,sy,ox,oy,pw,ph,snap=false;
  line.className='snapLine';m.appendChild(line);
  const setSnap=v=>{if(v===snap)return;snap=v;line.classList.toggle('on',v);c.classList.toggle('snapping',v)};
@@ -652,10 +710,10 @@ let floatPos=null;
  h.addEventListener('dblclick',e=>{if(docked||e.target.closest('button'))return;c.style.left=c.style.top=c.style.right='';floatPos=null});
 })();
 
-function dock(){docked=true;const c=$('cvChat');c.style.left=c.style.top=c.style.right='';$('cvChat').classList.add('docked');$('dock').appendChild($('cvChat'));$('dockB').title='Pop out';$('dockIc').setAttribute('href','#icFloat')}
-function undock(){docked=false;$('cvChat').classList.remove('docked');if(floatPos){$('cvChat').style.left=floatPos.left;$('cvChat').style.top=floatPos.top;$('cvChat').style.right='auto'}$('main').appendChild($('cvChat'));$('dockB').title='Dock to right';$('dockIc').setAttribute('href','#icDock')}
-function newChat(){stop(true);$('msgs').innerHTML='';$('cT').value='';if(docked)undock();$('cvChat').classList.remove('open');openBar()}
-function msg(cls,h){const d=document.createElement('div');d.className=cls;d.innerHTML=h;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
+function dock(){docked=true;const c=$('cvChat');if(c.style.width)floatSize={w:c.style.width,h:c.style.height};c.style.left=c.style.top=c.style.right=c.style.width=c.style.height='';$('cvChat').classList.add('docked');$('dock').appendChild($('cvChat'));$('dockB').title='Pop out';$('dockIc').setAttribute('href','#icFloat')}
+function undock(){docked=false;$('cvChat').classList.remove('docked');if(floatSize){$('cvChat').style.width=floatSize.w;$('cvChat').style.height=floatSize.h}if(floatPos){$('cvChat').style.left=floatPos.left;$('cvChat').style.top=floatPos.top;$('cvChat').style.right='auto'}$('main').appendChild($('cvChat'));$('dockB').title='Dock to right';$('dockIc').setAttribute('href','#icDock')}
+function newChat(){stop(true);$('msgs').innerHTML='';$('cT').value='';showEmpty();$('cT').focus()}
+function msg(cls,h){const e=$('msgs').querySelector('.cEmpty');if(e)e.remove();$('cvChat').classList.remove('fresh');const d=document.createElement('div');d.className=cls;d.innerHTML=h;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
 const CANVAS_LIMIT=10;
 const ERR_ICON='<svg class="ic" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.3" cy="5.6" r="1.05" fill="currentColor"/><path d="M7.9 8.2h1.5l-.5 4.4h1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const WARN_ICON='<svg class="ic" width="18" height="18" viewBox="0 0 18 18"><path d="M7.27 2.5a2 2 0 0 1 3.46 0l6.02 10.5A2 2 0 0 1 15.02 16H2.98a2 2 0 0 1-1.73-3L7.27 2.5z" fill="currentColor"/><path d="M9 6.4v4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="12.9" r="1" fill="#fff"/></svg>';
@@ -675,19 +733,19 @@ function submit(src){const t=src=='p'?$('pT'):$('cT');const v=t.value.trim();if(
  const fl=$(src=='p'?'pF':'cF');const files=[...fl.querySelectorAll('.file')].map(f=>f.dataset.name).join(', ');fl.innerHTML='';t.value='';
  if(src=='p'){closeBar();sync();if(!docked)dock();openChat()}else{const l=v.toLowerCase();style=/dark/.test(l)?'dark':/paper|minimal/.test(l)?'paper':/pipeline|stage/.test(l)?'pipe':style}
  last=v;msg('mU','<div>'+esc(v)+(files?'\n\n📎 '+esc(files):'')+'</div>');run()}
-function run(){busy=true;document.body.classList.add('aiBusy');$('cAct').innerHTML='<button class="stopB" title="Stop" onclick="stop()"><svg width="10" height="10"><rect width="10" height="10" rx="1.5" fill="#fff"/></svg></button>';
+function run(){busy=true;document.body.classList.add('aiBusy');cvLoader();$('cAct').innerHTML='<button class="stopB" title="Stop" onclick="stop()"><svg width="10" height="10"><rect width="10" height="10" rx="1.5" fill="#fff"/></svg></button>';
  const st=msg('mStep','<i></i><span>Reading your request</span>');let a;const S=t=>{st.querySelector('span').textContent=t;$('msgs').appendChild(st);$('msgs').scrollTop=1e6};
  [[1600,()=>{a=msg('mA','<div>The page will bring the contact’s identity, reach details, and active work into a clearer daily workspace.</div>');S('Planning the page')}],
   [4200,()=>{a.firstChild.textContent+='\n\nThe contact workspace will foreground identity, reach details, and the work currently in motion.'}],
   [6000,()=>{a.firstChild.textContent+=style=='kpi'?'\n\nThe KPI strip uses open deal value, open activities, notes and days since last touch. Every field group and related list will share the same bordered card surface.':'\n\nEvery field group and related list will share the same card surface.';S('Designing the page, part 1')}],
   [7600,()=>S('Designing the page, part 2')],[9200,()=>S('Designing the page, part 3')],[10600,()=>{st.remove();done()}]
  ].forEach(([t,f])=>timers.push(setTimeout(f,t)))}
-function idle(){busy=false;document.body.classList.remove('aiBusy');$('cAct').innerHTML='<button class="send lg on" onclick="submit(\'c\')"><svg width="18" height="18"><use href="#icUp"/></svg></button>'}
+function idle(){busy=false;document.body.classList.remove('aiBusy');cvLoader();$('cAct').innerHTML='<button class="send lg on" onclick="submit(\'c\')"><svg width="18" height="18"><use href="#icUp"/></svg></button>'}
 function stop(silent){if(!busy)return;timers.forEach(clearTimeout);timers=[];document.querySelectorAll('#msgs .mStep').forEach(s=>s.remove());if(!silent)msg('mA','<div>Stopped. Tell me what to change and I’ll start again.</div>');idle()}
 function done(){idle();
  if($('fail').checked){msg('mA','<div>The design could not be saved - Problem occurred internally.</div>');msg('mRes','<span class="badge">Could not generate</span><p>The design could not be generated.</p><button class="bS" onclick="retry(this)">Retry</button>');return}
  n++;const name={kpi:'Contact KPI workspace',dark:'Dark contact workspace',paper:'Contact paper overview',pipe:'Contact pipeline view'}[style]+(n>1?' '+n:'');
- views.splice(1,0,name);deletable.add(name);setView(name);setTimeout(()=>showViewTip(name),500);
+ views.splice(1,0,name);deletable.add(name);setView(name);if(!$('cvChat').classList.contains('open'))cvTick();setTimeout(()=>showViewTip(name),500);
  msg('mA','<div>Done — the page is saved as a new record detail page view and applied to this record.</div>');
  msg('mRes',`<span class="badge ok">Applied · ${esc(name)}</span><div class="thumb">${mini(style)}</div><p>Keep refining here, or open it in the Canvas builder.</p><div style="display:flex;gap:8px"><button class="bS" onclick="toast('Opening in Canvas builder…')">Open in builder</button><button class="bS" onclick="setView('Standard View')">Revert to Standard View</button></div>`)}
 function mini(s){const bg=s=='dark'?'rgb(30,39,64)':s=='paper'?'#fff':'linear-gradient(110deg,rgb(18,77,195),rgb(87,103,246),rgb(161,29,255))';return `<div style="height:28px;background:${bg};border-bottom:1px solid var(--line)"></div><div style="display:flex;gap:5px;padding:6px">${'<div style="flex:1;height:16px;border-radius:3px;background:rgb(238,241,249)"></div>'.repeat(4)}</div><div style="display:flex;gap:5px;padding:0 6px"><div style="width:30%;height:34px;border-radius:3px;background:rgb(238,241,249)"></div><div style="flex:1;height:34px;border-radius:3px;background:rgb(238,241,249)"></div></div>`}
